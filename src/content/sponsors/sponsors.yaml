@@ -1,24 +1,29 @@
 # ───────────────────────────────────────────────────────────
-#  SPONSORS ACTUELS
-#  - tier : or | argent | bronze | soutien
-#  - logo : chemin relatif vers le logo (PNG/JPG/SVG, fond transparent idéalement)
-#  Pour ajouter un sponsor : déposer son logo dans src/assets/images/sponsors/
-#  puis ajouter un bloc ci-dessous.
+#  PARTENAIRES ACTUELS (page « Devenir partenaire » et accueil)
+#  - order : ordre d'affichage (tous les logos ont la même taille)
+#  - logo : chemin relatif vers le logo, pensé pour fond clair
+#           (PNG/SVG, fond transparent idéalement)
+#  - url  : site du partenaire (facultatif)
+#  Pour ajouter un partenaire : déposer son logo dans
+#  src/assets/images/sponsors/ puis ajouter un bloc ci-dessous.
 # ───────────────────────────────────────────────────────────
-- id: sponsor-or
-  name: Partenaire Or (exemple)
-  tier: or
-  logo: ../../assets/images/sponsors/logo-1.png
-  url: https://example.com
-- id: sponsor-argent
-  name: Partenaire Argent (exemple)
-  tier: argent
-  logo: ../../assets/images/sponsors/logo-2.png
-- id: sponsor-bronze
-  name: Partenaire Bronze (exemple)
-  tier: bronze
-  logo: ../../assets/images/sponsors/logo-3.png
-- id: sponsor-bronze-2
-  name: Partenaire Bronze 2 (exemple)
-  tier: bronze
-  logo: ../../assets/images/sponsors/logo-4.png
+- id: centrale-lille
+  order: 1
+  name: Centrale Lille
+  logo: ../../assets/images/sponsors/centrale-lille.png
+  url: https://centralelille.fr/
+- id: centrale-lille-alumni
+  order: 2
+  name: Centrale Lille Alumni
+  logo: ../../assets/images/sponsors/centrale-lille-alumni.png
+  url: https://www.centraliens-lille.org/
+- id: aisler
+  order: 3
+  name: AISLER
+  logo: ../../assets/images/sponsors/aisler.png
+  url: https://aisler.net/
+- id: gotronic
+  order: 4
+  name: Go Tronic
+  logo: ../../assets/images/sponsors/gotronic.svg
+  url: https://www.gotronic.fr/

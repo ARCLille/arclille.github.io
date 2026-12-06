@@ -75,7 +75,7 @@ const sponsors = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string(),
-      tier: z.enum(['or', 'argent', 'bronze', 'soutien']),
+      order: z.number().default(99),
       logo: image(),
       url: z.url().optional(),
     }),
