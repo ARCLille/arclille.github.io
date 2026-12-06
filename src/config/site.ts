@@ -18,8 +18,7 @@ export const site = {
     en: 'ARCL is the robotics association of Centrale Lille: engineering students who design autonomous robots for the French Robotics Cup.',
   },
 
-  // TODO : remplacer par les vraies coordonnées
-  email: 'contact@arcl-centralelille.fr',
+  email: 'pingouincentralebot@gmail.com',
   address: ['Centrale Lille Institut', 'Cité Scientifique – CS 20048', '59651 Villeneuve-d’Ascq Cedex'],
 
   // Réseaux sociaux : supprimer une ligne pour masquer l'icône

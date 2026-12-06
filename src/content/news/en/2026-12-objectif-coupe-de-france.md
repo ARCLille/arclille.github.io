@@ -17,4 +17,4 @@ Every year, the **French Robotics Cup** (Coupe de France de Robotique) brings to
 2. Winter goes into design, the first parts and the electronics.
 3. Spring brings integration, table tests and homologation.
 
-To get there, we are looking for partners. [See our partnership offers](/en/sponsors).
+To get there, we are looking for partners. [Become a partner](/en/sponsors).

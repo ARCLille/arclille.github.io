@@ -27,7 +27,7 @@ npm run check      # vérifie le code et le contenu
 | Présenter un robot                         | `src/content/robots/fr/` et `src/content/robots/en/` (un fichier `.md` par robot) |
 | Mettre à jour l'équipe                     | `src/content/team/membres.yaml`                     |
 | Ajouter un sponsor                         | `src/content/sponsors/sponsors.yaml`                |
-| Modifier les offres de partenariat         | `src/content/sponsors/offres.yaml`                  |
+| Modifier la page « Devenir partenaire »    | textes dans `src/i18n/ui.ts` (bloc `sponsors`), adresse e-mail dans `src/config/site.ts` |
 | Ajouter des photos à la galerie            | `src/content/gallery/galerie.yaml`                  |
 | Modifier le plan du robot de l'accueil     | `src/components/RobotBlueprint.astro` (les annotations viennent de la fiche du robot marqué `current: true`) |
 | Modifier un texte de l'interface (boutons, titres de pages…) | `src/i18n/ui.ts` (bloc `fr` et bloc `en`) |

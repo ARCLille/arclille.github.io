@@ -81,18 +81,6 @@ const sponsors = defineCollection({
     }),
 });
 
-/** Offres de partenariat : src/content/sponsors/offres.yaml */
-const offers = defineCollection({
-  loader: file('./src/content/sponsors/offres.yaml'),
-  schema: z.object({
-    name: tr,
-    amount: tr,
-    order: z.number(),
-    featured: z.boolean().default(false),
-    perks: z.object({ fr: z.array(z.string()), en: z.array(z.string()) }),
-  }),
-});
-
 /** Galerie : src/content/gallery/galerie.yaml */
 const gallery = defineCollection({
   loader: file('./src/content/gallery/galerie.yaml'),
@@ -105,4 +93,4 @@ const gallery = defineCollection({
     }),
 });
 
-export const collections = { news, robots, team, sponsors, offers, gallery };
+export const collections = { news, robots, team, sponsors, gallery };

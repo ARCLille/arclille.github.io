@@ -17,4 +17,4 @@ La **Coupe de France de Robotique** réunit chaque année des équipes d’étud
 2. L’hiver est consacré à la conception, aux premières pièces et à l’électronique.
 3. Au printemps viennent l’intégration, les tests sur table et l’homologation.
 
-Pour y arriver, nous cherchons des partenaires. [Voir nos offres de partenariat](/sponsors).
+Pour y arriver, nous cherchons des partenaires. [Devenir partenaire](/sponsors).
