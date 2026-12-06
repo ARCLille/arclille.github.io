@@ -169,7 +169,7 @@ const cols = [1, 2, 3, 4, 5, 6];
     border: 1.5px solid var(--plan-frame);
     box-shadow: var(--plan-shadow);
   }
-  .sheet__inner { border: 1px solid var(--plan-rule); padding: clamp(1.5rem, 4vw, 3.25rem); display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+  .sheet__inner { border: 1px solid var(--plan-rule); padding: clamp(1.5rem, 4vw, 3.25rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); }
   .sheet__ruler { position: absolute; display: flex; justify-content: space-around; font-family: var(--font-mono); font-size: 0.7rem; color: var(--plan-meta); pointer-events: none; }
   .sheet__ruler--top { top: 0.35rem; left: 1.75rem; right: 1.75rem; }
   .sheet__ruler--side { flex-direction: column; top: 1.75rem; bottom: 1.75rem; left: 0.55rem; align-items: center; }
@@ -181,13 +181,13 @@ const cols = [1, 2, 3, 4, 5, 6];
 
   .hero__drawing { margin-inline: auto; width: 100%; max-width: 980px; }
 
-  .hero__foot { display: grid; gap: 1.5rem; align-items: end; }
-  @media (min-width: 900px) { .hero__foot { grid-template-columns: 1fr minmax(380px, 440px); } }
+  .hero__foot { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: end; }
+  @media (min-width: 900px) { .hero__foot { grid-template-columns: minmax(0, 1fr) minmax(380px, 440px); } }
   .notes { margin: 0; padding-left: 1.2rem; font-size: 0.9rem; color: var(--ink-soft); max-width: 48ch; }
   .notes li::marker { font-family: var(--font-mono); font-size: 0.8rem; color: var(--plan-marker); }
 
-  .titleblock { width: 100%; border-collapse: collapse; border: 1.5px solid var(--plan-titleblock-edge); background: var(--plan-titleblock); }
-  .titleblock td, .titleblock th { border: 1px solid var(--plan-rule); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; width: 50%; }
+  .titleblock { width: 100%; table-layout: fixed; border-collapse: collapse; border: 1.5px solid var(--plan-titleblock-edge); background: var(--plan-titleblock); }
+  .titleblock td, .titleblock th { border: 1px solid var(--plan-rule); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; width: 50%; overflow-wrap: break-word; }
   .titleblock small { display: block; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.04em; color: var(--plan-meta); }
   .titleblock strong { font-family: var(--font-display); font-stretch: 112%; font-size: 1.15rem; font-weight: 700; }
   .titleblock__name { font-family: var(--font-display); font-stretch: 112%; font-weight: 700; font-size: 0.95rem; }
@@ -201,6 +201,8 @@ const cols = [1, 2, 3, 4, 5, 6];
     .hero__copy { display: contents; }
     .hero h1, .hero__drawing { order: -1; }
     .hero h1, .hero__copy p { margin-bottom: 0; }
+    /* « Centrale Lille » ne se coupe pas : le titre suit la largeur de l'écran. */
+    .hero h1 { font-size: min(2.2rem, 8.2vw); }
   }
 
   /* ── Sections ── */
