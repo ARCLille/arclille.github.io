@@ -1,0 +1,34 @@
+# ───────────────────────────────────────────────────────────
+#  OFFRES DE PARTENARIAT (page « Devenir partenaire »)
+#  - order    : ordre d'affichage
+#  - featured : true = offre mise en avant visuellement
+#  Montants et contreparties d'exemple : à ajuster par le bureau.
+# ───────────────────────────────────────────────────────────
+- id: bronze
+  name: Bronze
+  amount: "à partir de 300 €"
+  order: 1
+  perks:
+    - Logo sur le site et sur la plaquette
+    - Remerciements sur nos réseaux sociaux
+    - Newsletter de suivi du projet
+- id: argent
+  name: Argent
+  amount: "à partir de 800 €"
+  order: 2
+  featured: true
+  perks:
+    - Toutes les contreparties Bronze
+    - Logo sur le robot (emplacement standard)
+    - Logo sur les t-shirts de l'équipe
+    - Diffusion de vos offres de stage auprès des membres
+- id: or
+  name: Or
+  amount: "à partir de 2 000 €"
+  order: 3
+  perks:
+    - Toutes les contreparties Argent
+    - Logo en emplacement premium sur le robot
+    - Présentation de votre entreprise à l'équipe
+    - Invitation à la compétition et contenus dédiés
+    - Mise en avant sur la page d'accueil

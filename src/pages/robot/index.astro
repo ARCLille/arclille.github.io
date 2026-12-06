@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { url } from '../../lib/url';
+
+const robots = (await getCollection('robots')).sort((a, b) => b.data.season.localeCompare(a.data.season));
+---
+<BaseLayout title="Le robot" description="Découvrez les robots conçus et fabriqués par les étudiants de l'ARCL.">
+  <PageHero title="Conçus et construits par des étudiants" intro="Chaque saison, un nouveau règlement et un nouveau défi : voici les robots de l'ARCL, de la première esquisse CAO jusqu'à la table de compétition." />
+  <section class="section">
+    <div class="container robots">
+      {robots.map((r) => (
+        <a class="card robot" href={url(`/robot/${r.id}`)}>
+          <div class="card__media"><Image src={r.data.cover} alt={r.data.coverAlt} widths={[600, 1000]} sizes="(max-width: 900px) 100vw, 600px" /></div>
+          <div class="card__body">
+            <div class="meta"><span class="tag">{r.data.status}</span><span>Saison {r.data.season}</span></div>
+            <h2>{r.data.name}</h2>
+            <p>{r.data.summary}</p>
+            <p class="competition">{r.data.competition}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CtaBand title="Votre logo sur notre robot ?" text="Les partenaires Argent et Or apparaissent directement sur le robot en compétition." href="/sponsors" label="Voir les offres" />
+</BaseLayout>
+<style>
+  .robots { display: grid; gap: 2rem; }
+  @media (min-width: 900px) { .robot { flex-direction: row !important; } .robot .card__media { flex: 1.1; aspect-ratio: auto; min-height: 340px; } .robot .card__body { flex: 1; justify-content: center; padding: 2.5rem; } }
+  .robot h2 { margin: 0.3rem 0 0; }
+  .robot .card__media img { transition: transform 0.7s var(--ease-out); }
+  .competition { font-weight: 600; color: var(--ink) !important; }
+</style>

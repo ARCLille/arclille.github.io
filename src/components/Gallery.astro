@@ -1,0 +1,96 @@
+---
+/** Galerie photo avec filtres par album et visionneuse plein écran */
+import { Image, getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { byFileOrder } from '../lib/url';
+import galerieYaml from '../content/gallery/galerie.yaml?raw';
+interface Props { limit?: number; filters?: boolean }
+const { limit, filters = true } = Astro.props;
+let photos = (await getCollection('gallery')).sort(byFileOrder(galerieYaml));
+if (limit) photos = photos.slice(0, limit);
+const fulls = await Promise.all(photos.map((p) => getImage({ src: p.data.image, width: 1600 })));
+const albums = [...new Set(photos.map((p) => p.data.album))];
+---
+<div class="gallery" data-gallery>
+  {filters && albums.length > 1 && (
+    <div class="gallery__filters" role="group" aria-label="Filtrer par album">
+      <button class="is-active" data-filter="*">Toutes</button>
+      {albums.map((a) => <button data-filter={a}>{a}</button>)}
+    </div>
+  )}
+  <ul class="gallery__grid">
+    {photos.map((p, i) => (
+      <li data-album={p.data.album}>
+        <button class="gallery__item" data-full={fulls[i].src} data-caption={p.data.caption ?? p.data.alt}>
+          <Image src={p.data.image} alt={p.data.alt} widths={[400, 800]} sizes="(max-width: 700px) 50vw, 300px" />
+          {p.data.caption && <span class="gallery__caption">{p.data.caption}</span>}
+        </button>
+      </li>
+    ))}
+  </ul>
+  <dialog class="lightbox" data-lightbox>
+    <form method="dialog"><button class="lightbox__close" aria-label="Fermer">×</button></form>
+    <img alt="" data-lightbox-img />
+    <p data-lightbox-caption></p>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((root) => {
+    const dialog = root.querySelector<HTMLDialogElement>('[data-lightbox]')!;
+    const img = root.querySelector<HTMLImageElement>('[data-lightbox-img]')!;
+    const caption = root.querySelector<HTMLElement>('[data-lightbox-caption]')!;
+    root.querySelectorAll<HTMLButtonElement>('.gallery__item').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        img.src = btn.dataset.full!;
+        img.alt = btn.querySelector('img')?.alt ?? '';
+        caption.textContent = btn.dataset.caption ?? '';
+        dialog.showModal();
+      }),
+    );
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    root.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        root.querySelectorAll('[data-filter]').forEach((b) => b.classList.toggle('is-active', b === btn));
+        root.querySelectorAll<HTMLElement>('[data-album]').forEach((li) => {
+          li.hidden = f !== '*' && li.dataset.album !== f;
+        });
+      }),
+    );
+  });
+</script>
+
+<style>
+  .gallery__filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+  .gallery__filters button {
+    min-height: 40px; padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid var(--line-strong);
+    background: var(--sheet); font: inherit; font-size: 0.92rem; font-weight: 500; cursor: pointer; color: var(--ink);
+    transition: border-color 0.25s var(--ease-out), background 0.25s var(--ease-out);
+  }
+  .gallery__filters button:hover { border-color: var(--ink); }
+  .gallery__filters button.is-active { background: var(--inverse-bg); color: var(--inverse-fg); border-color: var(--inverse-bg); }
+  .gallery__grid { list-style: none; margin: 0; padding: 0; columns: 3 280px; column-gap: 1rem; }
+  .gallery__grid li { break-inside: avoid; margin-bottom: 1rem; }
+  .gallery__item {
+    position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in;
+    border-radius: var(--radius); overflow: hidden; background: var(--paper);
+  }
+  .gallery__item img { width: 100%; transition: transform 0.7s var(--ease-out); }
+  .gallery__item:hover img { transform: scale(1.03); }
+  .gallery__caption {
+    position: absolute; inset: auto 0 0 0; padding: 2rem 1rem 0.8rem; text-align: left;
+    color: #fff; font-size: 0.9rem; background: linear-gradient(transparent, rgb(13 27 46 / 0.75));
+    opacity: 0; transition: opacity 0.35s var(--ease-out);
+  }
+  .gallery__item:hover .gallery__caption, .gallery__item:focus-visible .gallery__caption { opacity: 1; }
+
+  .lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1400px); max-height: 92vh; overflow: visible; }
+  .lightbox::backdrop { background: rgb(13 27 46 / 0.9); }
+  .lightbox img { max-height: 82vh; width: auto; margin-inline: auto; border-radius: var(--radius-sm); }
+  .lightbox p { color: #fff; text-align: center; margin: 0.8rem 0 0; }
+  .lightbox__close {
+    position: absolute; top: -3rem; right: 0; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+    border: 0; background: rgb(255 255 255 / 0.15); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer;
+  }
+</style>

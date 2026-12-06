@@ -1,0 +1,46 @@
+# ───────────────────────────────────────────────────────────
+#  GALERIE PHOTO
+#  - album : regroupe les photos (filtres en haut de la galerie)
+#  Déposer les photos dans src/assets/images/galerie/ : elles sont
+#  automatiquement compressées et redimensionnées au build.
+# ───────────────────────────────────────────────────────────
+- id: photo-1
+  image: ../../assets/images/galerie/photo-1.jpg
+  alt: Séance de CAO en équipe
+  caption: Séance de CAO en équipe
+  album: Atelier
+- id: photo-2
+  image: ../../assets/images/galerie/photo-2.jpg
+  alt: Usinage d'une pièce
+  caption: Usinage d'une pièce
+  album: Atelier
+- id: photo-3
+  image: ../../assets/images/galerie/photo-3.jpg
+  alt: Forum des associations
+  caption: Forum des associations
+  album: Événements
+- id: photo-4
+  image: ../../assets/images/galerie/photo-4.jpg
+  alt: Premiers tours de roue
+  caption: Premiers tours de roue
+  album: Robot
+- id: photo-5
+  image: ../../assets/images/galerie/photo-5.jpg
+  alt: Présentation aux partenaires
+  caption: Présentation aux partenaires
+  album: Événements
+- id: photo-6
+  image: ../../assets/images/galerie/photo-6.jpg
+  alt: Tests sur table
+  caption: Tests sur table
+  album: Robot
+- id: photo-7
+  image: ../../assets/images/galerie/photo-7.jpg
+  alt: Soudure des cartes
+  caption: Soudure des cartes
+  album: Atelier
+- id: photo-8
+  image: ../../assets/images/galerie/photo-8.jpg
+  alt: Soirée de lancement
+  caption: Soirée de lancement
+  album: Événements

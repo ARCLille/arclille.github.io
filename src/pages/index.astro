@@ -1,0 +1,208 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RobotBlueprint from '../components/RobotBlueprint.astro';
+import NewsCard from '../components/NewsCard.astro';
+import SponsorLogos from '../components/SponsorLogos.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Gallery from '../components/Gallery.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config/site';
+import { url } from '../lib/url';
+import atelier from '../assets/images/home/atelier.jpg';
+
+const news = (await getCollection('news', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+const robots = await getCollection('robots');
+const robot = robots.find((r) => r.data.current) ?? robots[0];
+const zones = ['A', 'B', 'C', 'D'];
+const cols = [1, 2, 3, 4, 5, 6];
+---
+
+<BaseLayout>
+  <!-- ═══ Accueil : la planche technique ═══ -->
+  <section class="hero">
+    <div class="container">
+      <div class="sheet blueprint-ground">
+        <div class="sheet__ruler sheet__ruler--top" aria-hidden="true">{cols.map((c) => <span>{c}</span>)}</div>
+        <div class="sheet__ruler sheet__ruler--side" aria-hidden="true">{zones.map((z) => <span>{z}</span>)}</div>
+
+        <div class="sheet__inner">
+          <div class="hero__copy">
+            <h1>Un robot autonome, conçu et construit par les étudiants de Centrale&nbsp;Lille.</h1>
+            <p>{site.description}</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" href={url('/sponsors')}>Devenir partenaire <Icon name="arrow" /></a>
+              {robot && <a class="btn btn--ghost" href={url(`/robot/${robot.id}`)}>Voir le robot</a>}
+            </div>
+          </div>
+
+          {robot && <div class="hero__drawing"><RobotBlueprint specs={robot.data.specs} name={robot.data.name} /></div>}
+
+          <div class="hero__foot">
+            <ol class="notes">
+              <li>Robot 100 % autonome : aucune télécommande pendant le match.</li>
+              <li>Conçu, usiné et programmé par les membres de l'association.</li>
+            </ol>
+            <table class="titleblock">
+              <caption class="visually-hidden">L'ARCL en bref</caption>
+              <tbody>
+                <tr>
+                  <th scope="row" colspan="2" class="titleblock__name">
+                    <span>{site.fullName}</span>
+                  </th>
+                </tr>
+                <tr>
+                  {site.stats.slice(0, 2).map((s) => <td><small>{s.label}</small><strong>{s.value}</strong></td>)}
+                </tr>
+                <tr>
+                  {site.stats.slice(2, 4).map((s) => <td><small>{s.label}</small><strong>{s.value}</strong></td>)}
+                </tr>
+                {robot && (
+                  <tr>
+                    <td><small>Robot</small><strong>{robot.data.name}</strong></td>
+                    <td><small>Saison</small><strong>{robot.data.season}</strong></td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ L'association ═══ -->
+  <section class="section section--sheet">
+    <div class="container split">
+      <div>
+        <h2>Apprendre l'ingénierie en construisant un vrai robot</h2>
+        <p class="lead">L'ARCL rassemble des étudiants de toutes les promotions autour d'un projet concret : concevoir de A à Z un robot autonome pour la <strong>Coupe de France de Robotique</strong>.</p>
+        <dl class="spec-list poles">
+          {site.poles.filter((p) => p.key !== 'bureau').map((p) => (
+            <div><dt>{p.label}</dt><dd>{p.description}</dd></div>
+          ))}
+        </dl>
+        <a class="btn btn--ghost" href={url('/equipe')}>Rencontrer l'équipe <Icon name="arrow" /></a>
+      </div>
+      <figure class="photo">
+        <Image src={atelier} alt="L'équipe de l'ARCL dans l'atelier" widths={[600, 1000]} sizes="(max-width: 900px) 100vw, 560px" />
+        <figcaption class="mono">Atelier de l'ARCL, Centrale Lille</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ═══ Le robot ═══ -->
+  {robot && (
+    <section class="section">
+      <div class="container split split--reverse">
+        <div>
+          <p class="robot-status"><span class="tag">{robot.data.status}</span> <span class="mono">Saison {robot.data.season}</span></p>
+          <h2>{robot.data.name}</h2>
+          <p class="lead">{robot.data.summary}</p>
+          <dl class="spec-list">
+            {robot.data.specs.slice(0, 4).map((s) => (<div><dt>{s.label}</dt><dd>{s.value}</dd></div>))}
+          </dl>
+          <a class="btn btn--secondary" href={url(`/robot/${robot.id}`)}>Fiche complète du robot <Icon name="arrow" /></a>
+        </div>
+        <figure class="photo">
+          <Image src={robot.data.cover} alt={robot.data.coverAlt} widths={[600, 1000]} sizes="(max-width: 900px) 100vw, 560px" />
+        </figure>
+      </div>
+    </section>
+  )}
+
+  <!-- ═══ Actualités ═══ -->
+  <section class="section section--sheet">
+    <div class="container">
+      <div class="section-row">
+        <div class="section-head"><h2>Dernières nouvelles de l'atelier</h2></div>
+        <a class="btn btn--ghost" href={url('/actualites')}>Toutes les actualités <Icon name="arrow" /></a>
+      </div>
+      <div class="grid grid--3">{news.map((post) => <NewsCard post={post} />)}</div>
+    </div>
+  </section>
+
+  <!-- ═══ Galerie (aperçu) ═══ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-row">
+        <div class="section-head"><h2>Dans les coulisses</h2></div>
+        <a class="btn btn--ghost" href={url('/galerie')}>Voir la galerie <Icon name="arrow" /></a>
+      </div>
+      <Gallery limit={6} filters={false} />
+    </div>
+  </section>
+
+  <!-- ═══ Partenaires ═══ -->
+  <section class="section section--sheet">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <h2>Ils rendent le projet possible</h2>
+        <p>Merci aux entreprises et institutions qui soutiennent l'ARCL.</p>
+      </div>
+      <SponsorLogos compact />
+    </div>
+  </section>
+
+  <CtaBand
+    title="Votre entreprise sur la table de compétition"
+    text="Visibilité auprès des futurs ingénieurs, image d'innovation et accès direct à nos talents : découvrez nos offres de partenariat."
+    href="/sponsors"
+    label="Devenir partenaire"
+    secondaryHref="/contact"
+    secondaryLabel="Nous écrire"
+    mascot
+  />
+</BaseLayout>
+
+<style>
+  /* ── La planche ── */
+  .hero { padding-block: clamp(1.25rem, 3vw, 2.5rem) clamp(3rem, 6vw, 5rem); }
+  .sheet {
+    position: relative;
+    padding: 1.75rem;
+    border: 1.5px solid var(--plan-frame);
+    box-shadow: var(--plan-shadow);
+  }
+  .sheet__inner { border: 1px solid var(--plan-rule); padding: clamp(1.5rem, 4vw, 3.25rem); display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+  .sheet__ruler { position: absolute; display: flex; justify-content: space-around; font-family: var(--font-mono); font-size: 0.7rem; color: var(--plan-meta); pointer-events: none; }
+  .sheet__ruler--top { top: 0.35rem; left: 1.75rem; right: 1.75rem; }
+  .sheet__ruler--side { flex-direction: column; top: 1.75rem; bottom: 1.75rem; left: 0.55rem; align-items: center; }
+  .sheet__ruler span { position: relative; }
+
+  .hero__copy { max-width: 1040px; }
+  .hero h1 { font-size: clamp(2.2rem, 5vw, 4.25rem); margin-bottom: 0.4em; }
+  .hero__copy p { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--ink-soft); max-width: 60ch; margin-bottom: 1.75rem; }
+
+  .hero__drawing { margin-inline: auto; width: 100%; max-width: 980px; }
+
+  .hero__foot { display: grid; gap: 1.5rem; align-items: end; }
+  @media (min-width: 900px) { .hero__foot { grid-template-columns: 1fr minmax(380px, 440px); } }
+  .notes { margin: 0; padding-left: 1.2rem; font-size: 0.9rem; color: var(--ink-soft); max-width: 48ch; }
+  .notes li::marker { font-family: var(--font-mono); font-size: 0.8rem; color: var(--plan-marker); }
+
+  .titleblock { width: 100%; border-collapse: collapse; border: 1.5px solid var(--plan-titleblock-edge); background: var(--plan-titleblock); }
+  .titleblock td, .titleblock th { border: 1px solid var(--plan-rule); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; width: 50%; }
+  .titleblock small { display: block; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.04em; color: var(--plan-meta); }
+  .titleblock strong { font-family: var(--font-display); font-stretch: 112%; font-size: 1.15rem; font-weight: 700; }
+  .titleblock__name { font-family: var(--font-display); font-stretch: 112%; font-weight: 700; font-size: 0.95rem; }
+  .titleblock__name { display: table-cell; }
+
+  @media (max-width: 720px) {
+    .sheet { padding: 1rem; }
+    .sheet__ruler { display: none; }
+    .sheet__inner { padding: 1.25rem; }
+  }
+
+  /* ── Sections ── */
+  .lead { font-size: 1.15rem; color: var(--ink-soft); max-width: 60ch; }
+  .poles { margin: 2rem 0 2.25rem; }
+  .photo { margin: 0; }
+  .photo img { border-radius: var(--radius); aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+  .photo figcaption { margin-top: 0.75rem; color: var(--ink-soft); }
+  .robot-status { display: flex; align-items: center; gap: 0.75rem; color: var(--ink-soft); margin-bottom: 1rem; }
+  .split .spec-list { margin-bottom: 2.25rem; }
+</style>

@@ -1,0 +1,37 @@
+---
+/** Logos des sponsors, triés par niveau (src/content/sponsors/sponsors.yaml) */
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+interface Props { tiers?: string[]; compact?: boolean }
+const { tiers, compact = false } = Astro.props;
+const order = ['or', 'argent', 'bronze', 'soutien'];
+const sponsors = (await getCollection('sponsors'))
+  .filter((s) => !tiers || tiers.includes(s.data.tier))
+  .sort((a, b) => order.indexOf(a.data.tier) - order.indexOf(b.data.tier));
+---
+{sponsors.length > 0 && (
+  <ul class:list={['logos', { 'logos--compact': compact }]}>
+    {sponsors.map((s) => {
+      const img = <Image src={s.data.logo} alt={s.data.name} height={compact ? 60 : 80} />;
+      return (
+        <li class:list={['logo', `logo--${s.data.tier}`]}>
+          {s.data.url ? <a href={s.data.url} target="_blank" rel="noopener">{img}</a> : img}
+        </li>
+      );
+    })}
+  </ul>
+)}
+<style>
+  .logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; }
+  .logo { display: grid; place-items: center; padding: 1.25rem 1.75rem; background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius); min-width: 200px; transition: border-color 0.3s var(--ease-out); }
+  .logo:hover { border-color: var(--line-strong); }
+  /* En sombre, les logos (pensés pour fond blanc) gardent une plaque claire */
+  :global(:root[data-theme='dark']) .logo { background: #e9edf2; border-color: transparent; }
+  :global(:root[data-theme='dark']) .logo:hover { border-color: var(--highlight); }
+  .logo img { height: 56px; width: auto; object-fit: contain; filter: grayscale(1); opacity: 0.75; transition: filter 0.4s var(--ease-out), opacity 0.4s var(--ease-out); }
+  .logo:hover img { filter: none; opacity: 1; }
+  .logo--or { min-width: 260px; }
+  .logo--or img { height: 72px; }
+  .logos--compact .logo { padding: 0.9rem 1.25rem; min-width: 170px; }
+  .logos--compact .logo img { height: 44px; }
+</style>

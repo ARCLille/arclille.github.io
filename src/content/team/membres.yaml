@@ -1,0 +1,54 @@
+# ───────────────────────────────────────────────────────────
+#  MEMBRES DE L'ÉQUIPE
+#  - id     : identifiant unique (prenom-nom, sans espace)
+#  - pole   : bureau | meca | elec | info | com  (voir src/config/site.ts)
+#  - photo  : optionnelle, chemin relatif (ex. ../../assets/images/team/prenom.jpg)
+#             sans photo, les initiales sont affichées
+#  - linkedin : optionnel
+#  L'ordre dans ce fichier = l'ordre d'affichage dans chaque pôle.
+# ───────────────────────────────────────────────────────────
+- id: president
+  name: Prénom Nom
+  role: Président
+  pole: bureau
+  linkedin: https://www.linkedin.com/
+- id: vice-president
+  name: Prénom Nom
+  role: Vice-président
+  pole: bureau
+- id: tresorier
+  name: Prénom Nom
+  role: Trésorier
+  pole: bureau
+- id: resp-partenariats
+  name: Prénom Nom
+  role: Responsable partenariats
+  pole: bureau
+- id: resp-meca
+  name: Prénom Nom
+  role: Responsable mécanique
+  pole: meca
+- id: meca-1
+  name: Prénom Nom
+  role: Conception CAO
+  pole: meca
+- id: resp-elec
+  name: Prénom Nom
+  role: Responsable électronique
+  pole: elec
+- id: elec-1
+  name: Prénom Nom
+  role: Cartes électroniques
+  pole: elec
+- id: resp-info
+  name: Prénom Nom
+  role: Responsable informatique
+  pole: info
+- id: info-1
+  name: Prénom Nom
+  role: Navigation & stratégie
+  pole: info
+- id: resp-com
+  name: Prénom Nom
+  role: Responsable communication
+  pole: com

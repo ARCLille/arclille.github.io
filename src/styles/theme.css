@@ -1,0 +1,308 @@
+/* ════════════════════════════════════════════════════════════
+   THÈME DU SITE ARCL : « planche technique »
+   Papier clair pour le texte ; les plans (accueil, fiche du robot)
+   sont tirés en bleu cyanotype, cotes en jaune Hal 9000. Pour appliquer la charte de l'association, modifier
+   en priorité les variables du bloc :root ci-dessous.
+   ════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Palette ARCL « Hal 9000 »
+     #1A1B1B matchbook cover black · #363B42 smoke detector · #697F9B koolly
+     #E40800 ruby dead · #E6C415 hellow 9000 */
+  --brand: #363b42;          /* anthracite du logo : traits du plan, éléments forts */
+  --brand-strong: #1a1b1b;
+  --steel: #697f9b;          /* bleu acier : détails du plan, filets (jamais pour du texte courant) */
+  --brand-soft: #e9edf2;     /* teinte très claire du bleu acier pour les fonds */
+  --accent: #e40800;         /* rouge du logo : boutons d'action, points d'annotation */
+  --accent-strong: #b80600;
+  --highlight: #e6c415;      /* jaune : sélection, et cotes sur les plans bleus ; jamais en texte sur le papier */
+
+  /* Tirage « blueprint » : bleu de Prusse de la même teinte que le
+     bleu acier (212°), traits blancs, cotes en jaune (couleur opposée) */
+  --bp: #173a63;             /* fond du plan */
+  --bp-deep: #12304f;        /* filets épais / ombres du plan */
+  --bp-line: #f3f6fa;        /* traits principaux (contraste 10.6:1) */
+  --bp-detail: #9fb4ce;      /* détails, texte secondaire (5.4:1) */
+  --bp-grid: rgb(159 180 206 / 0.09);
+  --bp-grid-major: rgb(159 180 206 / 0.2);
+
+  /* Encre et papier */
+  --ink: #1a1b1b;            /* texte principal */
+  --ink-soft: #4f5d70;       /* texte secondaire (bleu acier assombri, contraste ≥ 4.5:1) */
+  --paper: #f7f6f2;          /* fond de page */
+  --sheet: #ffffff;          /* surfaces posées sur le papier */
+  --line: #dcd9cf;           /* filets fins */
+  --line-strong: #b9b5a8;
+
+  /* Surfaces inversées (bouton secondaire, filtre actif) et fonds profonds */
+  --inverse-bg: #1a1b1b;
+  --inverse-bg-hover: #363b42;
+  --inverse-fg: #ffffff;
+  --night: #1a1b1b;          /* pied de page, bandeau d'appel, blocs de code */
+  --on-highlight: #1a1b1b;   /* texte posé sur le jaune */
+  --link-hover: var(--accent-strong);
+
+  /* Typographie */
+  --font-body: 'IBM Plex Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Archivo Variable', var(--font-body);
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --display-stretch: 115%;   /* largeur des titres (Archivo, de 62% à 125%) */
+
+  /* Mise en page */
+  --container: 1200px;
+  --radius: 12px;
+  --radius-sm: 6px;
+  --shadow-hover: 0 10px 30px -12px rgb(13 27 46 / 0.22);
+  --header-h: 68px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+
+/* ── Thème sombre : la table à dessin de nuit ──────────────
+   Même teinte que le blueprint (212°), du plus profond au plus clair :
+   pied de page → page → sections → planche bleue. La planche reste
+   la surface la plus lumineuse, comme un tirage posé sur la table.
+   Contrastes : texte 15.4:1, secondaire 8.7:1, lien rouge 5.6:1. */
+:root[data-theme='dark'] {
+  --brand: #eef2f7;
+  --brand-strong: #ffffff;
+  --steel: #8fa6c2;
+  --brand-soft: #1b3354;
+  --accent-text: #ff5a4a;
+
+  --ink: #eef2f7;
+  --ink-soft: #a9b9cd;
+  --paper: #0e1b2c;
+  --sheet: #122338;
+  --line: rgb(159 180 206 / 0.16);
+  --line-strong: rgb(159 180 206 / 0.36);
+
+  --inverse-bg: #eef2f7;
+  --inverse-bg-hover: #ffffff;
+  --inverse-fg: #0e1b2c;
+  --night: #08111d;
+  --link-hover: var(--accent-text);
+  --shadow-hover: 0 14px 34px -14px rgb(2 8 16 / 0.8);
+  color-scheme: dark;
+}
+:root[data-theme='dark'] a { text-decoration-color: var(--accent-text); }
+:root[data-theme='dark'] .prose li::marker { color: var(--accent-text); }
+:root[data-theme='dark'] .prose blockquote { border-left-color: var(--accent-text); }
+:root[data-theme='dark'] :focus-visible { outline-color: var(--highlight); }
+
+/* ── Base ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scrollbar-color: var(--line-strong) var(--paper); }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+  caret-color: var(--accent);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+::selection { background: var(--highlight); color: var(--on-highlight); }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--brand); text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.45em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.4rem, 5.4vw, 4.4rem); font-weight: 800; }
+h2 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); font-weight: 750; }
+h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+
+/* Petites étiquettes techniques (cotes, références) : police à chasse fixe */
+.mono { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.02em; }
+
+/* ── Mise en page ────────────────────────────────────── */
+.container { width: min(100% - 2.5rem, var(--container)); margin-inline: auto; }
+.section { padding-block: clamp(4.5rem, 9vw, 7.5rem); }
+.section--sheet { background: var(--sheet); border-block: 1px solid var(--line); }
+.section-head { max-width: 760px; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.section-head--center { margin-inline: auto; text-align: center; }
+.section-head p { color: var(--ink-soft); font-size: 1.15rem; max-width: 62ch; }
+.section-head--center p { margin-inline: auto; }
+.section-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 2rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.section-row .section-head { margin-bottom: 0; }
+
+.grid { display: grid; gap: 1.5rem; }
+.grid--2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.grid--3 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+
+.split { display: grid; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; } .split--reverse > :first-child { order: 2; } }
+
+/* ── Zones de plan (planche d'accueil, plan coté du robot) ──
+   Thème clair : planche blanche tracée à l'encre (dessin industriel).
+   Thème sombre : tirage blueprint bleu, traits blancs, cotes en jaune.
+   Les jetons --plan-* pilotent les deux ; le thème sombre les redéfinit. */
+:root {
+  --plan-ground: #ffffff;        /* fond de la planche */
+  --plan-frame: #1a1b1b;         /* cadre extérieur */
+  --plan-rule: #1a1b1b;          /* cadre intérieur, filets du cartouche */
+  --plan-titleblock: #ffffff;    /* fond du cartouche */
+  --plan-titleblock-edge: #1a1b1b;
+  --plan-meta: #4f5d70;          /* règles A–D / 1–6, petites étiquettes */
+  --plan-marker: #4f5d70;        /* numéros des notes */
+  --plan-shadow: none;
+  /* Dessin du robot */
+  --plan-part: #363b42;          /* pièces principales */
+  --plan-detail: #697f9b;        /* détails */
+  --plan-base: #1a1b1b;          /* ligne de sol */
+  --plan-axis: #b9b5a8;          /* axes (traits mixtes) */
+  --plan-dim: #4f5d70;           /* cotes */
+  --plan-dot: #e40800;           /* points d'annotation */
+  --plan-leader: #4f5d70;        /* lignes de rappel */
+  --plan-text: #1a1b1b;
+  --plan-label: #4f5d70;
+}
+.blueprint-ground { background-color: var(--plan-ground); color: var(--ink); }
+
+/* Sombre : le tirage bleu. Redéfinit aussi l'encre et le papier, pour que
+   titres, liens, boutons et listes posés dessus s'adaptent d'eux-mêmes. */
+:root[data-theme='dark'] .blueprint-ground {
+  --ink: var(--bp-line);
+  --ink-soft: #b9c8db;
+  --brand: var(--bp-line);
+  --steel: var(--bp-detail);
+  --line: rgb(233 237 242 / 0.22);
+  --line-strong: rgb(233 237 242 / 0.6);
+  --sheet: transparent;
+
+  --plan-ground: var(--bp);
+  --plan-frame: var(--bp-deep);
+  --plan-rule: rgb(233 237 242 / 0.6);
+  --plan-titleblock: rgb(18 48 79 / 0.55);
+  --plan-titleblock-edge: var(--bp-line);
+  --plan-meta: var(--bp-detail);
+  --plan-marker: var(--highlight);
+  --plan-shadow: 0 30px 60px -36px rgb(2 8 16 / 0.7), 0 8px 18px -12px rgb(2 8 16 / 0.5);
+  --plan-part: var(--bp-line);
+  --plan-detail: var(--bp-detail);
+  --plan-base: var(--bp-detail);
+  --plan-axis: rgb(159 180 206 / 0.6);
+  --plan-dim: var(--highlight);       /* jaune : la couleur opposée au bleu */
+  --plan-dot: var(--highlight);
+  --plan-leader: var(--bp-detail);
+  --plan-text: var(--bp-line);
+  --plan-label: var(--bp-detail);
+}
+:root[data-theme='dark'] .blueprint-ground,
+:root[data-theme='dark'] .cta {
+  background-color: var(--bp);
+  background-image:
+    linear-gradient(var(--bp-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--bp-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-grid) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+}
+:root[data-theme='dark'] .blueprint-ground ::selection { background: var(--highlight); color: var(--bp-deep); }
+:root[data-theme='dark'] .blueprint-ground a:not(.btn) { color: var(--ink); text-decoration-color: var(--highlight); }
+:root[data-theme='dark'] .blueprint-ground a:not(.btn):hover { color: var(--highlight); }
+:root[data-theme='dark'] .blueprint-ground .btn--ghost:hover { border-color: var(--bp-line); background: rgb(243 246 250 / 0.08); }
+:root[data-theme='dark'] .blueprint-ground .btn--secondary { background: var(--bp-line); color: var(--bp); }
+:root[data-theme='dark'] .blueprint-ground .btn--secondary:hover { background: #ffffff; color: var(--bp); }
+
+/* ── Boutons ─────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.75rem 1.35rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  font-family: var(--font-display);
+  font-stretch: 108%;
+  font-weight: 650; font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s var(--ease-out), color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+}
+.btn svg { width: 1em; height: 1em; transition: transform 0.35s var(--ease-out); }
+.btn:hover svg { transform: translateX(3px); }
+.btn--primary { background: var(--accent); color: #fff; }
+.btn--primary:hover { background: var(--accent-strong); color: #fff; }
+.btn--secondary { background: var(--inverse-bg); color: var(--inverse-fg); }
+.btn--secondary:hover { background: var(--inverse-bg-hover); color: var(--inverse-fg); }
+.btn--ghost { border-color: var(--line-strong); color: var(--ink); background: var(--sheet); }
+.btn--ghost:hover { border-color: var(--ink); color: var(--ink); }
+.btn--light { border-color: rgb(255 255 255 / 0.55); color: #fff; }
+.btn--light:hover { border-color: #fff; background: rgb(255 255 255 / 0.08); color: #fff; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* ── Cartes (une seule élévation : le filet) ─────────── */
+.card {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+a.card { color: inherit; text-decoration: none; display: flex; flex-direction: column; }
+a.card:hover { border-color: var(--line-strong); box-shadow: var(--shadow-hover); }
+.card__media { aspect-ratio: 16 / 9; overflow: hidden; background: var(--paper); }
+.card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease-out); }
+a.card:hover .card__media img { transform: scale(1.03); }
+.card__body { padding: 1.35rem 1.5rem 1.6rem; display: flex; flex-direction: column; gap: 0.55rem; flex: 1; }
+.card__body h3 { margin: 0; }
+.card__body p { color: var(--ink-soft); margin: 0; font-size: 0.98rem; }
+.meta { font-size: 0.85rem; color: var(--ink-soft); display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+
+.tag {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--steel);
+  color: var(--brand);
+  font-size: 0.78rem; font-weight: 550;
+}
+
+/* ── Liste « fiche technique » : libellé / valeur sur filets ── */
+.spec-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.spec-list > * { display: grid; gap: 0.25rem 2rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 720px) { .spec-list > * { grid-template-columns: minmax(180px, 1fr) 2fr; align-items: baseline; } }
+.spec-list strong, .spec-list dt { font-family: var(--font-display); font-stretch: 108%; font-weight: 650; }
+.spec-list span, .spec-list dd { margin: 0; color: var(--ink-soft); }
+
+/* ── En-tête des pages intérieures ───────────────────── */
+.page-hero { padding-block: clamp(3.5rem, 8vw, 6rem) clamp(2.5rem, 5vw, 3.5rem); border-bottom: 1px solid var(--line); }
+.page-hero p { font-size: 1.2rem; color: var(--ink-soft); max-width: 60ch; margin: 0; }
+
+/* ── Texte long (articles Markdown) ──────────────────── */
+.prose { max-width: 68ch; margin-inline: auto; }
+.prose h2 { font-size: 1.7rem; margin-top: 2.2em; }
+.prose h3 { margin-top: 1.8em; }
+.prose img { border-radius: var(--radius); margin-block: 2rem; }
+.prose ul, .prose ol { padding-left: 1.3rem; margin: 0 0 1.2em; }
+.prose li { margin-bottom: 0.35em; }
+.prose li::marker { color: var(--accent); }
+.prose blockquote { margin: 2rem 0; padding: 0.25rem 0 0.25rem 1.5rem; border-left: 2px solid var(--accent); color: var(--ink-soft); font-style: italic; }
+.prose table { width: 100%; border-collapse: collapse; margin-block: 1.5rem 2rem; font-size: 0.95rem; }
+.prose th, .prose td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); }
+.prose th { font-family: var(--font-display); font-stretch: 108%; border-bottom-color: var(--ink); }
+.prose code { font-family: var(--font-mono); background: var(--sheet); border: 1px solid var(--line); padding: 0.05em 0.35em; border-radius: 4px; font-size: 0.88em; }
+.prose pre { background: var(--night); border: 1px solid var(--line); color: #e2e8f0; padding: 1.2rem; border-radius: var(--radius-sm); overflow-x: auto; }
+.prose pre code { background: none; border: 0; padding: 0; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: 1rem; top: -100px; z-index: 100; background: var(--inverse-bg); color: var(--inverse-fg); padding: 0.6rem 1rem; border-radius: var(--radius-sm); }
+.skip-link:focus { top: 1rem; color: var(--inverse-fg); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
