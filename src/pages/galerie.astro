@@ -1,11 +1,4 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import Gallery from '../components/Gallery.astro';
+import GalleryPage from '../views/GalleryPage.astro';
 ---
-<BaseLayout title="Galerie" description="Les coulisses de l'ARCL en images : atelier, robot et événements.">
-  <PageHero title="L'ARCL en images" intro="Atelier, compétitions, événements : plongez dans les coulisses de l'association." />
-  <section class="section">
-    <div class="container"><Gallery /></div>
-  </section>
-</BaseLayout>
+<GalleryPage />

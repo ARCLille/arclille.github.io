@@ -11,13 +11,16 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../config/site';
 import { url } from '../lib/url';
+import { getLang, alternate, langs, tr, t } from '../i18n';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string; // URL d'une image de partage (réseaux sociaux)
 }
-const { title, description = site.description, image } = Astro.props;
+const lang = getLang(Astro.url);
+const ui = t(lang);
+const { title, description = tr(site.description, lang), image } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.fullName}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image ?? url('/og-image.png'), Astro.site);
@@ -26,13 +29,13 @@ const noindex = import.meta.env.PUBLIC_NOINDEX === 'true';
 ---
 
 <!doctype html>
-<html lang="fr" data-theme="dark">
+<html lang={lang} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0e1b2c" />
-    <!-- Thème : sombre par défaut, choix du visiteur mémorisé. Exécuté avant
-         l'affichage pour éviter un flash de la mauvaise couleur. -->
+    {/* Thème : sombre par défaut, choix du visiteur mémorisé. Exécuté avant
+        l'affichage pour éviter un flash de la mauvaise couleur. */}
     <script is:inline>
       (() => {
         let t = 'dark';
@@ -45,9 +48,12 @@ const noindex = import.meta.env.PUBLIC_NOINDEX === 'true';
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(alternate(Astro.url, l), Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(alternate(Astro.url, 'fr'), Astro.site)} />
     <link rel="icon" type="image/png" sizes="64x64" href={url('/favicon.png')} />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_GB'} />
     <meta property="og:site_name" content={site.fullName} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -56,7 +62,7 @@ const noindex = import.meta.env.PUBLIC_NOINDEX === 'true';
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <a class="skip-link" href="#contenu">{ui.meta.skip}</a>
     <Header />
     <main id="contenu">
       <slot />

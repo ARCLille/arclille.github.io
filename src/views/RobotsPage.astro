@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getLang, link, slugOf, inLang, t } from '../i18n';
+
+const lang = getLang(Astro.url);
+const ui = t(lang);
+const r = ui.robots;
+const robots = (await getCollection('robots', inLang(lang))).sort((a, b) => b.data.season.localeCompare(a.data.season));
+---
+<BaseLayout title={r.title} description={r.description}>
+  <PageHero title={r.heroTitle} intro={r.heroIntro} />
+  <section class="section">
+    <div class="container robots">
+      {robots.map((rb) => (
+        <a class="card robot" href={link('robot', lang, slugOf(rb.id))}>
+          <div class="card__media"><Image src={rb.data.cover} alt={rb.data.coverAlt} widths={[600, 1000]} sizes="(max-width: 900px) 100vw, 600px" /></div>
+          <div class="card__body">
+            <div class="meta"><span class="tag">{ui.status[rb.data.status]}</span><span>{ui.season} {rb.data.season}</span></div>
+            <h2>{rb.data.name}</h2>
+            <p>{rb.data.summary}</p>
+            <p class="competition">{rb.data.competition}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CtaBand title={r.ctaTitle} text={r.ctaText} page="sponsors" label={r.ctaLabel} />
+</BaseLayout>
+<style>
+  .robots { display: grid; gap: 2rem; }
+  @media (min-width: 900px) { .robot { flex-direction: row !important; } .robot .card__media { flex: 1.1; aspect-ratio: auto; min-height: 340px; } .robot .card__body { flex: 1; justify-content: center; padding: 2.5rem; } }
+  .robot h2 { margin: 0.3rem 0 0; }
+  .robot .card__media img { transition: transform 0.7s var(--ease-out); }
+  .competition { font-weight: 600; color: var(--ink) !important; }
+</style>

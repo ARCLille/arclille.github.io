@@ -9,10 +9,6 @@ export function url(path = '/'): string {
   return `${base}/${path.replace(/^\//, '')}`;
 }
 
-export function formatDate(date: Date): string {
-  return date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-}
-
 /**
  * Renvoie un comparateur qui respecte l'ordre des `id` tel qu'écrit
  * dans un fichier YAML (Astro trie sinon les entrées par identifiant).

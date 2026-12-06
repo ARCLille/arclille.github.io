@@ -3,20 +3,22 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import mascotte from '../assets/images/brand/mascotte.png';
-import { url } from '../lib/url';
-interface Props { title: string; text: string; href: string; label: string; secondaryHref?: string; secondaryLabel?: string; mascot?: boolean }
-const { title, text, href, label, secondaryHref, secondaryLabel, mascot = false } = Astro.props;
+import { getLang, link, t, type RouteKey } from '../i18n';
+/** page / secondaryPage : clé de page (voir src/i18n/index.ts), ex. 'sponsors' */
+interface Props { title: string; text: string; page: RouteKey; label: string; secondaryPage?: RouteKey; secondaryLabel?: string; mascot?: boolean }
+const { title, text, page, label, secondaryPage, secondaryLabel, mascot = false } = Astro.props;
+const lang = getLang(Astro.url);
 ---
 <section class:list={['cta', { 'cta--mascot': mascot }]}>
   <div class="container cta__inner">
-    {mascot && <Image class="cta__mascot" src={mascotte} alt="La mascotte de l'ARCL" widths={[320, 640]} sizes="320px" />}
+    {mascot && <Image class="cta__mascot" src={mascotte} alt={t(lang).mascotAlt} widths={[320, 640]} sizes="320px" />}
     <div>
       <h2>{title}</h2>
       <p>{text}</p>
     </div>
     <div class="btn-row">
-      <a class="btn btn--primary" href={url(href)}>{label} <Icon name="arrow" /></a>
-      {secondaryHref && <a class="btn btn--light" href={url(secondaryHref)}>{secondaryLabel}</a>}
+      <a class="btn btn--primary" href={link(page, lang)}>{label} <Icon name="arrow" /></a>
+      {secondaryPage && <a class="btn btn--light" href={link(secondaryPage, lang)}>{secondaryLabel}</a>}
     </div>
   </div>
 </section>

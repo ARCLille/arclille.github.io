@@ -13,23 +13,28 @@
  * Ce composant est l'emplacement prévu pour la future animation 3D :
  *    il suffira de le remplacer dans src/pages/index.astro.
  */
-interface Spec { label: string; value: string }
+import { getLang, t } from '../i18n';
+interface Spec { id?: string; label: string; value: string }
 interface Props { specs?: Spec[]; name?: string }
 const { specs = [], name = 'Robot' } = Astro.props;
-const spec = (label: string) => specs.find((s) => s.label.toLowerCase() === label.toLowerCase())?.value;
+const ui = t(getLang(Astro.url)).blueprint;
+// Les annotations retrouvent leur ligne de fiche technique par `id` (identique en FR et EN)
+const find = (id: string) => specs.find((s) => s.id === id);
+const spec = (id: string) => find(id)?.value;
+const label = (id: string) => find(id)?.label ?? id;
 
 // from : point annoté sur le dessin ; to : coude de la ligne de rappel.
 const callouts = [
-  { label: 'Capteurs', value: spec('Capteurs'), from: [612, 154], to: [560, 46], anchor: 'end', d: 1 },
-  { label: 'Cerveau', value: spec('Cerveau'), from: [648, 253], to: [680, 46], anchor: 'start', d: 2 },
-  { label: 'Propulsion', value: spec('Propulsion'), from: [648, 362], to: [575, 525], anchor: 'end', d: 3 },
-  { label: 'Actionneurs', value: spec('Actionneurs'), from: [749, 93], to: [820, 130], anchor: 'start', d: 4 },
+  { label: label('sensors'), value: spec('sensors'), from: [612, 154], to: [560, 46], anchor: 'end', d: 1 },
+  { label: label('brain'), value: spec('brain'), from: [648, 253], to: [680, 46], anchor: 'start', d: 2 },
+  { label: label('drive'), value: spec('drive'), from: [648, 362], to: [575, 525], anchor: 'end', d: 3 },
+  { label: label('actuators'), value: spec('actuators'), from: [749, 93], to: [820, 130], anchor: 'start', d: 4 },
 ].filter((c) => c.value);
-const height = spec('Hauteur');
-const size = spec('Dimensions');
+const height = spec('height');
+const size = spec('size');
 ---
 
-<figure class="blueprint" aria-label={`Plan technique du robot ${name}`}>
+<figure class="blueprint" aria-label={`${ui.aria} ${name}`}>
   <svg viewBox="0 0 960 600" role="img" aria-hidden="true">
     <defs>
       <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -220,8 +225,8 @@ const size = spec('Dimensions');
 
     <!-- ── Titres des vues ── -->
     <g class="view-title">
-      <text x="225.6" y="590" text-anchor="middle">VUE DE FACE</text>
-      <text x="647.8" y="590" text-anchor="middle">VUE DE DESSUS</text>
+      <text x="225.6" y="590" text-anchor="middle">{ui.front}</text>
+      <text x="647.8" y="590" text-anchor="middle">{ui.top}</text>
     </g>
   </svg>
 </figure>

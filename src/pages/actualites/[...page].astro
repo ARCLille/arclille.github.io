@@ -1,35 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
-import NewsCard from '../../components/NewsCard.astro';
+import NewsIndexPage from '../../views/NewsIndexPage.astro';
+import { newsIndexPaths } from '../../i18n/paths';
 
-// 9 articles par page ; les pages suivantes sont /actualites/2, /actualites/3…
-export const getStaticPaths = (async ({ paginate }) => {
-  const posts = (await getCollection('news', ({ data }) => !data.draft)).sort(
-    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-  );
-  return paginate(posts, { pageSize: 9 });
-}) satisfies GetStaticPaths;
-
-const { page } = Astro.props;
+export const getStaticPaths = (({ paginate }) => newsIndexPaths('fr', paginate)) satisfies GetStaticPaths;
 ---
-<BaseLayout title="Actualités" description="Compétitions, avancement du robot et vie de l'association : toutes les actualités de l'ARCL.">
-  <PageHero title="Le journal de bord" intro="Compétitions, avancées techniques, événements : suivez la vie de l'association au fil de la saison." />
-  <section class="section">
-    <div class="container">
-      <div class="grid grid--3">{page.data.map((post) => <NewsCard post={post} />)}</div>
-      {page.lastPage > 1 && (
-        <nav class="pager" aria-label="Pagination">
-          {page.url.prev ? <a class="btn btn--ghost" href={page.url.prev}>← Plus récents</a> : <span />}
-          <span>Page {page.currentPage} / {page.lastPage}</span>
-          {page.url.next ? <a class="btn btn--ghost" href={page.url.next}>Plus anciens →</a> : <span />}
-        </nav>
-      )}
-    </div>
-  </section>
-</BaseLayout>
-<style>
-  .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; color: var(--ink-soft); }
-</style>
+<NewsIndexPage {...Astro.props} />

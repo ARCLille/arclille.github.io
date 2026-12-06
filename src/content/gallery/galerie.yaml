@@ -1,46 +1,47 @@
 # ───────────────────────────────────────────────────────────
 #  GALERIE PHOTO
 #  - album : regroupe les photos (filtres en haut de la galerie)
+#  - alt, caption, album : en français (fr) et en anglais (en)
 #  Déposer les photos dans src/assets/images/galerie/ : elles sont
 #  automatiquement compressées et redimensionnées au build.
 # ───────────────────────────────────────────────────────────
 - id: photo-1
   image: ../../assets/images/galerie/photo-1.jpg
-  alt: Séance de CAO en équipe
-  caption: Séance de CAO en équipe
-  album: Atelier
+  alt: { fr: "Séance de CAO en équipe", en: "Team CAD session" }
+  caption: { fr: "Séance de CAO en équipe", en: "Team CAD session" }
+  album: { fr: Atelier, en: Workshop }
 - id: photo-2
   image: ../../assets/images/galerie/photo-2.jpg
-  alt: Usinage d'une pièce
-  caption: Usinage d'une pièce
-  album: Atelier
+  alt: { fr: "Usinage d’une pièce", en: "Machining a part" }
+  caption: { fr: "Usinage d’une pièce", en: "Machining a part" }
+  album: { fr: Atelier, en: Workshop }
 - id: photo-3
   image: ../../assets/images/galerie/photo-3.jpg
-  alt: Forum des associations
-  caption: Forum des associations
-  album: Événements
+  alt: { fr: "Forum des associations", en: "Student clubs fair" }
+  caption: { fr: "Forum des associations", en: "Student clubs fair" }
+  album: { fr: Événements, en: Events }
 - id: photo-4
   image: ../../assets/images/galerie/photo-4.jpg
-  alt: Premiers tours de roue
-  caption: Premiers tours de roue
-  album: Robot
+  alt: { fr: "Premiers tours de roue", en: "First wheel turns" }
+  caption: { fr: "Premiers tours de roue", en: "First wheel turns" }
+  album: { fr: Robot, en: Robot }
 - id: photo-5
   image: ../../assets/images/galerie/photo-5.jpg
-  alt: Présentation aux partenaires
-  caption: Présentation aux partenaires
-  album: Événements
+  alt: { fr: "Présentation aux partenaires", en: "Presentation to partners" }
+  caption: { fr: "Présentation aux partenaires", en: "Presentation to partners" }
+  album: { fr: Événements, en: Events }
 - id: photo-6
   image: ../../assets/images/galerie/photo-6.jpg
-  alt: Tests sur table
-  caption: Tests sur table
-  album: Robot
+  alt: { fr: "Tests sur table", en: "Table tests" }
+  caption: { fr: "Tests sur table", en: "Table tests" }
+  album: { fr: Robot, en: Robot }
 - id: photo-7
   image: ../../assets/images/galerie/photo-7.jpg
-  alt: Soudure des cartes
-  caption: Soudure des cartes
-  album: Atelier
+  alt: { fr: "Soudure des cartes", en: "Soldering the boards" }
+  caption: { fr: "Soudure des cartes", en: "Soldering the boards" }
+  album: { fr: Atelier, en: Workshop }
 - id: photo-8
   image: ../../assets/images/galerie/photo-8.jpg
-  alt: Soirée de lancement
-  caption: Soirée de lancement
-  album: Événements
+  alt: { fr: "Soirée de lancement", en: "Launch evening" }
+  caption: { fr: "Soirée de lancement", en: "Launch evening" }
+  album: { fr: Événements, en: Events }

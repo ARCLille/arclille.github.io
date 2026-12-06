@@ -1,0 +1,8 @@
+---
+import type { GetStaticPaths } from 'astro';
+import RobotPage from '../../../views/RobotPage.astro';
+import { robotPaths } from '../../../i18n/paths';
+
+export const getStaticPaths = (() => robotPaths('en')) satisfies GetStaticPaths;
+---
+<RobotPage {...Astro.props} />

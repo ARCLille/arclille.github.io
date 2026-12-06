@@ -2,41 +2,57 @@
 import { site } from '../config/site';
 import { url } from '../lib/url';
 import Icon from './Icon.astro';
+import { getLang, link, alternate, langs, tr, t } from '../i18n';
 
+const lang = getLang(Astro.url);
+const ui = t(lang);
 const current = Astro.url.pathname.replace(/\/$/, '');
 const isActive = (href: string) => {
-  const target = url(href).replace(/\/$/, '');
+  const target = href.replace(/\/$/, '');
   return current === target || current.startsWith(target + '/');
 };
 ---
 
 <header class="site-header" data-header>
   <div class="container site-header__inner">
-    <a class="brand" href={url('/')} aria-label={`${site.name} – accueil`}>
+    <a class="brand" href={link('home', lang)} aria-label={`${site.name} – ${ui.meta.home}`}>
       <img class="brand__logo brand__logo--dark-ink" src={url('/logo.svg')} alt="" width="92" height="35" />
       <img class="brand__logo brand__logo--white" src={url('/logo-light.svg')} alt="" width="92" height="35" />
-      <span class="brand__text">Robotique<br />Centrale Lille</span>
+      <span class="brand__text">{lang === 'fr' ? 'Robotique' : 'Robotics'}<br />Centrale Lille</span>
     </a>
 
-    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Passer en thème clair">
+    <!-- Langue : deux liens vers la même page dans l'autre langue (pas de drapeaux) -->
+    <nav class="lang-switch" aria-label={ui.meta.language}>
+      {langs.map((l) => (
+        <a href={alternate(Astro.url, l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>
+          <span aria-hidden="true">{l.toUpperCase()}</span>
+          <span class="visually-hidden">{l === 'fr' ? 'Français' : 'English'}</span>
+        </a>
+      ))}
+    </nav>
+
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label={ui.meta.toLight} data-label-light={ui.meta.toLight} data-label-dark={ui.meta.toDark}>
       <span class="theme-toggle__icon theme-toggle__icon--sun"><Icon name="sun" /></span>
       <span class="theme-toggle__icon theme-toggle__icon--moon"><Icon name="moon" /></span>
     </button>
 
     <button class="menu-toggle" aria-expanded="false" aria-controls="menu" data-menu-toggle>
-      <span class="visually-hidden">Ouvrir le menu</span>
+      <span class="visually-hidden">{ui.meta.openMenu}</span>
       <span class="menu-toggle__bar"></span>
     </button>
 
-    <nav id="menu" class="site-nav" aria-label="Navigation principale">
+    <nav id="menu" class="site-nav" aria-label={ui.meta.mainNav}>
       <ul>
-        {site.nav.map((item) => (
-          <li>
-            <a href={url(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
-          </li>
-        ))}
+        {site.nav.map((item) => {
+          const href = link(item.page, lang);
+          return (
+            <li>
+              <a href={href} aria-current={isActive(href) ? 'page' : undefined}>{tr(item.label, lang)}</a>
+            </li>
+          );
+        })}
       </ul>
-      <a class="btn btn--primary site-nav__cta" href={url(site.navCta.href)}>{site.navCta.label}</a>
+      <a class="btn btn--primary site-nav__cta" href={link(site.navCta.page, lang)}>{tr(site.navCta.label, lang)}</a>
     </nav>
   </div>
 </header>
@@ -51,7 +67,7 @@ const isActive = (href: string) => {
   const themeBtn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]')!;
   const root = document.documentElement;
   const syncThemeLabel = () => {
-    themeBtn.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Passer en thème clair' : 'Passer en thème sombre');
+    themeBtn.setAttribute('aria-label', (root.dataset.theme === 'dark' ? themeBtn.dataset.labelLight : themeBtn.dataset.labelDark) ?? '');
   };
   syncThemeLabel();
   themeBtn.addEventListener('click', () => {
@@ -86,6 +102,8 @@ const isActive = (href: string) => {
   :global(:root[data-theme='dark']) .brand__logo--dark-ink { display: none; }
   :global(:root[data-theme='dark']) .brand__logo--white { display: block; }
   .brand__text { padding-left: 0.7rem; border-left: 1px solid var(--line-strong); font-size: 0.74rem; line-height: 1.25; color: var(--ink-soft); }
+  /* Petits écrans : le logo seul, pour laisser la place à la langue, au thème et au menu */
+  @media (max-width: 440px) { .brand__text { display: none; } }
 
   .site-nav { display: flex; align-items: center; gap: 1.5rem; margin-left: auto; }
   .site-nav ul { display: flex; gap: 0.15rem; list-style: none; margin: 0; padding: 0; }
@@ -105,6 +123,29 @@ const isActive = (href: string) => {
 
   .menu-toggle { display: none; }
 
+  /* Sélecteur de langue : même gabarit que le bouton de thème, la langue
+     active est soulignée en rouge comme la page active du menu. */
+  .lang-switch {
+    order: 3;
+    display: flex; flex: none; height: 42px; margin-left: -1.25rem;
+    border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+  }
+  .lang-switch a {
+    position: relative; display: grid; place-items: center; min-width: 40px; padding-inline: 0.55rem;
+    font-family: var(--font-display); font-stretch: 112%; font-size: 0.8rem; font-weight: 650; letter-spacing: 0.06em;
+    color: var(--ink-soft); text-decoration: none;
+    transition: color 0.25s var(--ease-out);
+  }
+  .lang-switch a + a { border-left: 1px solid var(--line-strong); }
+  .lang-switch a:hover { color: var(--ink); }
+  .lang-switch a[aria-current] { color: var(--ink); }
+  .lang-switch a::after {
+    content: ''; position: absolute; left: 0.6rem; right: 0.6rem; bottom: 7px; height: 2px;
+    background: var(--accent); transform: scaleX(0); transition: transform 0.35s var(--ease-out);
+  }
+  .lang-switch a[aria-current]::after { transform: scaleX(1); }
+  :global(:root[data-theme='dark']) .lang-switch a::after { background: var(--accent-text); }
+
   .theme-toggle {
     order: 3;
     display: grid; place-items: center; flex: none;
@@ -122,7 +163,8 @@ const isActive = (href: string) => {
 
   @media (max-width: 960px) {
     .site-header__inner { gap: 0.6rem; }
-    .theme-toggle { order: 0; margin-left: auto; width: 44px; height: 44px; }
+    .lang-switch { order: 0; margin-left: auto; height: 44px; }
+    .theme-toggle { order: 0; margin-left: 0; width: 44px; height: 44px; }
     .menu-toggle {
       display: grid; place-items: center;
       width: 44px; height: 44px; border: 1px solid var(--line); border-radius: var(--radius-sm);

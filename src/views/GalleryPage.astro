@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Gallery from '../components/Gallery.astro';
+import { getLang, t } from '../i18n';
+const g = t(getLang(Astro.url)).gallery;
+---
+<BaseLayout title={g.title} description={g.description}>
+  <PageHero title={g.heroTitle} intro={g.heroIntro} />
+  <section class="section">
+    <div class="container"><Gallery /></div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,31 @@
+---
+import type { Page } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import NewsCard from '../components/NewsCard.astro';
+
+import { getLang, t } from '../i18n';
+
+interface Props { page: Page<CollectionEntry<'news'>> }
+const { page } = Astro.props;
+const n = t(getLang(Astro.url)).news;
+---
+<BaseLayout title={n.title} description={n.description}>
+  <PageHero title={n.heroTitle} intro={n.heroIntro} />
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--3">{page.data.map((post) => <NewsCard post={post} />)}</div>
+      {page.lastPage > 1 && (
+        <nav class="pager" aria-label={n.pagination}>
+          {page.url.prev ? <a class="btn btn--ghost" href={page.url.prev}>{n.newer}</a> : <span />}
+          <span>{n.page} {page.currentPage} / {page.lastPage}</span>
+          {page.url.next ? <a class="btn btn--ghost" href={page.url.next}>{n.older}</a> : <span />}
+        </nav>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; color: var(--ink-soft); }
+</style>

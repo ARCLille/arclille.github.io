@@ -1,0 +1,8 @@
+---
+import type { GetStaticPaths } from 'astro';
+import NewsPage from '../../../views/NewsPage.astro';
+import { newsPaths } from '../../../i18n/paths';
+
+export const getStaticPaths = (() => newsPaths('en')) satisfies GetStaticPaths;
+---
+<NewsPage {...Astro.props} />

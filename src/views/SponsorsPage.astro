@@ -1,0 +1,94 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SponsorLogos from '../components/SponsorLogos.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config/site';
+import { url } from '../lib/url';
+import { getLang, tr, t } from '../i18n';
+
+const lang = getLang(Astro.url);
+const sp = t(lang).sponsors;
+
+const offers = (await getCollection('offers')).sort((a, b) => a.data.order - b.data.order);
+const mail = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
+
+---
+<BaseLayout title={sp.title} description={sp.description}>
+  <PageHero title={sp.heroTitle} intro={sp.heroIntro}>
+    <div class="btn-row" style="margin-top: 2rem">
+      <a class="btn btn--primary" href={mail(sp.mailSubject)}>{sp.talk} <Icon name="mail" /></a>
+      {site.sponsorDeck && <a class="btn btn--ghost" href={url(site.sponsorDeck)} download>{sp.deck} <Icon name="download" /></a>}
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split split--top">
+      <div class="section-head">
+        <h2>{sp.benefitsTitle}</h2>
+        <p>{sp.benefitsText}</p>
+      </div>
+      <ul class="spec-list">
+        {sp.reasons.map((r) => <li><strong>{r.title}</strong><span>{r.text}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--sheet">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <h2>{sp.levelsTitle}</h2>
+        <p>{sp.levelsText}</p>
+      </div>
+      <div class="offers">
+        {offers.map((o) => (
+          <div class:list={['offer', { 'offer--featured': o.data.featured }]}>
+            <div class="offer__head">
+              <h3>{tr(o.data.name, lang)}</h3>
+              {o.data.featured && <span class="flag">{sp.recommended}</span>}
+            </div>
+            <p class="offer__amount">{tr(o.data.amount, lang)}</p>
+            <ul>{tr(o.data.perks, lang).map((p) => <li>{p}</li>)}</ul>
+            <a class:list={['btn', o.data.featured ? 'btn--primary' : 'btn--ghost']} href={mail(`${sp.mailSubject} – ${tr(o.data.name, lang)}`)}>{sp.choose} {tr(o.data.name, lang)}</a>
+          </div>
+        ))}
+      </div>
+      <p class="tax-note">{sp.taxNote}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center"><h2>{sp.trustTitle}</h2></div>
+      <SponsorLogos />
+    </div>
+  </section>
+
+  <section class="section section--sheet">
+    <div class="container contact-row">
+      <div>
+        <h2>{sp.talkTitle}</h2>
+        <p>{sp.talkText}</p>
+      </div>
+      <a class="btn btn--primary" href={mail(sp.mailSubject)}>{site.email} <Icon name="arrow" /></a>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .split--top { align-items: start; }
+  .offers { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); align-items: stretch; }
+  .offer { display: flex; flex-direction: column; padding: 2rem 1.75rem; border-radius: var(--radius); border: 1px solid var(--line-strong); background: var(--sheet); }
+  .offer--featured { border: 2px solid var(--ink); }
+  .flag { padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--highlight); color: var(--on-highlight); font-size: 0.78rem; font-weight: 600; }
+  .offer__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .offer h3 { font-size: 1.6rem; margin: 0; }
+  .offer__amount { font-family: var(--font-mono); font-size: 0.95rem; color: var(--ink-soft); margin: 0.35rem 0 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+  .offer ul { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 0.75rem; align-content: start; flex: 1; }
+  .offer li { padding-left: 1.6rem; position: relative; font-size: 0.97rem; }
+  .offer li::before { content: ''; position: absolute; left: 0.1rem; top: 0.45em; width: 0.7rem; height: 0.4rem; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+  .tax-note { text-align: center; color: var(--ink-soft); font-size: 0.95rem; margin: 2.5rem auto 0; max-width: 70ch; }
+  .contact-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 2rem; }
+  .contact-row h2 { margin-bottom: 0.3em; }
+  .contact-row p { margin: 0; color: var(--ink-soft); }
+</style>

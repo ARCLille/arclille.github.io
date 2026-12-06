@@ -1,39 +1,42 @@
 ---
 import { site } from '../config/site';
 import { url } from '../lib/url';
+import { getLang, link, tr, t } from '../i18n';
+const lang = getLang(Astro.url);
+const ui = t(lang);
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="container site-footer__grid">
     <div>
-      <a class="site-footer__brand" href={url('/')}>
+      <a class="site-footer__brand" href={link('home', lang)}>
         <img src={url('/logo-light.svg')} alt={site.name} width="105" height="40" />
       </a>
-      <p>{site.fullName}<br />{site.tagline}</p>
+      <p>{site.fullName}<br />{tr(site.tagline, lang)}</p>
     </div>
     <div>
-      <h2>Le site</h2>
+      <h2>{ui.footer.site}</h2>
       <ul>
-        {site.nav.map((i) => <li><a href={url(i.href)}>{i.label}</a></li>)}
-        <li><a href={url(site.navCta.href)}>{site.navCta.label}</a></li>
+        {site.nav.map((i) => <li><a href={link(i.page, lang)}>{tr(i.label, lang)}</a></li>)}
+        <li><a href={link(site.navCta.page, lang)}>{tr(site.navCta.label, lang)}</a></li>
       </ul>
     </div>
     <div>
-      <h2>Nous suivre</h2>
+      <h2>{ui.footer.follow}</h2>
       <ul>
         {site.socials.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>)}
       </ul>
     </div>
     <div>
-      <h2>Contact</h2>
+      <h2>{ui.footer.contact}</h2>
       <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
       <p>{site.address.map((l) => <>{l}<br /></>)}</p>
     </div>
   </div>
   <div class="container site-footer__bottom">
     <span>© {year} {site.fullName}</span>
-    <span>Association étudiante de Centrale Lille</span>
+    <span>{ui.footer.school}</span>
   </div>
 </footer>
 

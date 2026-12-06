@@ -23,28 +23,41 @@ npm run check      # vérifie le code et le contenu
 | Changer les couleurs                       | `src/styles/theme.css` (bloc `:root` en haut)       |
 | Changer les polices                        | imports dans `src/layouts/BaseLayout.astro` + variables `--font-*` du thème |
 | Changer le logo                            | `public/logo.svg` (en-tête), `public/logo-light.svg` (pied de page, version blanche), `public/favicon.png` + `public/apple-touch-icon.png` (icônes, générées à partir de la mascotte). Fichiers sources dans `brand/` |
-| Écrire une actualité                       | `src/content/news/` (un fichier `.md` par article)  |
-| Présenter un robot                         | `src/content/robots/` (un fichier `.md` par robot)  |
+| Écrire une actualité                       | `src/content/news/fr/` et sa traduction sous le même nom dans `src/content/news/en/` |
+| Présenter un robot                         | `src/content/robots/fr/` et `src/content/robots/en/` (un fichier `.md` par robot) |
 | Mettre à jour l'équipe                     | `src/content/team/membres.yaml`                     |
 | Ajouter un sponsor                         | `src/content/sponsors/sponsors.yaml`                |
 | Modifier les offres de partenariat         | `src/content/sponsors/offres.yaml`                  |
 | Ajouter des photos à la galerie            | `src/content/gallery/galerie.yaml`                  |
 | Modifier le plan du robot de l'accueil     | `src/components/RobotBlueprint.astro` (les annotations viennent de la fiche du robot marqué `current: true`) |
-| Modifier la mise en page d'une page        | `src/pages/…` (une page = un fichier)               |
+| Modifier un texte de l'interface (boutons, titres de pages…) | `src/i18n/ui.ts` (bloc `fr` et bloc `en`) |
+| Modifier la mise en page d'une page        | `src/views/…` (une vue par page, partagée par le français et l'anglais) |
 
 Toutes les **images** vont dans `src/assets/images/…`. Astro les compresse et les redimensionne automatiquement (WebP) : déposez-les en haute qualité sans vous soucier de leur poids.
 
+## Site bilingue (français / anglais)
+
+Le français est à la racine (`/robot`, `/actualites`…), l'anglais sous `/en/` (`/en/robot`, `/en/news`…).
+Le sélecteur **FR | EN** de l'en-tête mène à la même page dans l'autre langue.
+
+- **Textes de l'interface** : `src/i18n/ui.ts`, un bloc `fr` et un bloc `en` avec les mêmes clés.
+- **Configuration et fichiers YAML** : chaque texte visible s'écrit dans les deux langues,
+  par exemple `role: { fr: Trésorier, en: Treasurer }`.
+- **Articles et robots** : un fichier par langue, **sous le même nom**, dans `fr/` et `en/`.
+  Un article sans traduction n'apparaît simplement pas dans la version anglaise.
+
 ## Écrire une actualité
 
-1. Copier `src/content/news/_modele.md` et le renommer, par exemple `2027-05-coupe-de-france.md`.
+1. Copier `src/content/news/_modele.md` dans `src/content/news/fr/` et le renommer, par exemple `2027-05-coupe-de-france.md`.
    Le nom du fichier devient l'adresse : `/actualites/2027-05-coupe-de-france`.
+   Pour la version anglaise, même nom de fichier dans `src/content/news/en/`.
 2. Déposer l'image de couverture dans `src/assets/images/news/`.
 3. Remplir l'en-tête (entre les `---`) :
    ```yaml
    title: "Nous sommes qualifiés !"
    description: "Résumé court affiché sur les cartes."
    date: 2027-05-12
-   cover: ../../assets/images/news/qualif.jpg
+   cover: ../../../assets/images/news/qualif.jpg
    coverAlt: "L'équipe autour du robot"
    tags: ["Compétition"]
    ```
@@ -60,7 +73,7 @@ Dans `src/content/team/membres.yaml`, chaque membre est un bloc :
 ```yaml
 - id: alice-martin            # identifiant unique, sans espace
   name: Alice Martin
-  role: Responsable mécanique
+  role: { fr: Responsable mécanique, en: Head of mechanics }
   pole: meca                  # bureau | meca | elec | info | com
   photo: ../../assets/images/team/alice.jpg   # optionnel (sinon, les initiales sont affichées)
   linkedin: https://www.linkedin.com/in/...   # optionnel

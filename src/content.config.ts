@@ -13,10 +13,14 @@ import { site } from './config/site';
 
 const poleKeys = site.poles.map((p) => p.key) as [string, ...string[]];
 
-/** Actualités : un fichier .md par article dans src/content/news/
+/** Texte écrit dans les deux langues :  role: { fr: Président, en: President } */
+const tr = z.object({ fr: z.string(), en: z.string() });
+
+/** Actualités : un fichier .md par article, dans src/content/news/fr/
+ *  et sa traduction sous le MÊME nom dans src/content/news/en/
  *  (les fichiers commençant par _ sont ignorés, ex. _modele.md) */
 const news = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/news' }),
+  loader: glob({ pattern: '{fr,en}/**/[^_]*.md', base: './src/content/news' }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
@@ -29,20 +33,24 @@ const news = defineCollection({
     }),
 });
 
-/** Robots : un fichier .md par robot / saison dans src/content/robots/ */
+/** Robots : un fichier .md par robot / saison, dans src/content/robots/fr/
+ *  et sa traduction sous le même nom dans src/content/robots/en/ */
 const robots = defineCollection({
-  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/robots' }),
+  loader: glob({ pattern: '{fr,en}/**/[^_]*.md', base: './src/content/robots' }),
   schema: ({ image }) =>
     z.object({
       name: z.string(),
       season: z.string(),
       competition: z.string(),
+      // Toujours en français, même dans la version anglaise (traduit à l'affichage)
       status: z.enum(['En conception', 'En fabrication', 'En compétition', 'Archivé']),
       summary: z.string(),
       cover: image(),
       coverAlt: z.string(),
       photos: z.array(z.object({ src: image(), alt: z.string() })).default([]),
-      specs: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+      // id (facultatif) : relie une ligne au plan coté de l'accueil, identique
+      // dans les deux langues (height, size, drive, brain, sensors, actuators)
+      specs: z.array(z.object({ id: z.string().optional(), label: z.string(), value: z.string() })).default([]),
       results: z.array(z.string()).default([]),
       current: z.boolean().default(false),
     }),
@@ -54,7 +62,7 @@ const team = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string(),
-      role: z.string(),
+      role: tr,
       pole: z.enum(poleKeys),
       photo: image().optional(),
       linkedin: z.url().optional(),
@@ -77,11 +85,11 @@ const sponsors = defineCollection({
 const offers = defineCollection({
   loader: file('./src/content/sponsors/offres.yaml'),
   schema: z.object({
-    name: z.string(),
-    amount: z.string(),
+    name: tr,
+    amount: tr,
     order: z.number(),
     featured: z.boolean().default(false),
-    perks: z.array(z.string()),
+    perks: z.object({ fr: z.array(z.string()), en: z.array(z.string()) }),
   }),
 });
 
@@ -91,9 +99,9 @@ const gallery = defineCollection({
   schema: ({ image }) =>
     z.object({
       image: image(),
-      alt: z.string(),
-      caption: z.string().optional(),
-      album: z.string().default('Divers'),
+      alt: tr,
+      caption: tr.optional(),
+      album: tr.default({ fr: 'Divers', en: 'Misc' }),
     }),
 });
 
