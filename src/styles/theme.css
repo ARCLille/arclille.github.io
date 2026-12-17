@@ -92,6 +92,9 @@
 
 /* ── Base ─────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
+/* overscroll-behavior : pas d'effet élastique qui ferait apparaître
+   le fond clair sous le footer sombre en fin de page */
+html, body { overscroll-behavior-y: none; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scrollbar-color: var(--line-strong) var(--paper); }
 body {
   margin: 0;
