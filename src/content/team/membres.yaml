@@ -9,47 +9,60 @@
 #  L'ordre dans ce fichier = l'ordre d'affichage dans chaque pôle.
 # ───────────────────────────────────────────────────────────
 - id: president
-  name: Prénom Nom
+  name: Youri PON DROUET
   role: { fr: Président, en: President }
   pole: bureau
-  linkedin: https://www.linkedin.com/
-- id: vice-president
-  name: Prénom Nom
-  role: { fr: Vice-président, en: Vice-president }
-  pole: bureau
+  linkedin: https://www.linkedin.com/in/youri-pond
 - id: tresorier
-  name: Prénom Nom
+  name: Virgil STEFAN
   role: { fr: Trésorier, en: Treasurer }
   pole: bureau
-- id: resp-partenariats
-  name: Prénom Nom
-  role: { fr: Responsable partenariats, en: Partnerships manager }
-  pole: bureau
+  photo: ../../assets/images/team/virgil-stefan.jpeg
+  linkedin: https://www.linkedin.com/in/virgil-stefan/
+
 - id: resp-meca
-  name: Prénom Nom
+  name: Youri PON DROUET
   role: { fr: Responsable mécanique, en: Head of mechanics }
   pole: meca
+  linkedin: https://www.linkedin.com/in/youri-pond
 - id: meca-1
-  name: Prénom Nom
+  name: Adrien POIRIER
   role: { fr: Conception CAO, en: CAD design }
   pole: meca
+  linkedin: https://www.linkedin.com/in/adrien-poirier/
+- id: meca-2
+  name: Loréna DISSARD
+  role: { fr: Conception CAO, en: CAD design }
+  pole: meca
+  photo: ../../assets/images/team/Lorena-dissard.png
+  linkedin: https://www.linkedin.com/in/lor%C3%A9na-dissard-129806437/
 - id: resp-elec
-  name: Prénom Nom
+  name: Valentin GRÉGOIRE
   role: { fr: Responsable électronique, en: Head of electronics }
   pole: elec
+  photo: ../../assets/images/team/valentin-gregoire.png
+  linkedin: https://www.linkedin.com/in/valentin-greg/
 - id: elec-1
-  name: Prénom Nom
+  name: Virgil STEFAN
   role: { fr: Cartes électroniques, en: Circuit boards }
   pole: elec
+  photo: ../../assets/images/team/virgil-stefan.jpeg
+  linkedin: https://www.linkedin.com/in/virgil-stefan/
 - id: resp-info
-  name: Prénom Nom
+  name: Axel PARIS
   role: { fr: Responsable informatique, en: Head of software }
   pole: info
+  photo: ../../assets/images/team/axel-paris-carre.jpg
+  linkedin: https://www.linkedin.com/in/axel-paris-835480260/
 - id: info-1
-  name: Prénom Nom
+  name: Augustin DU FAYET DE LA TOUR
+  role: { fr: Vision, en: Computer Vision }
+  pole: info
+  photo: ../../assets/images/team/Augustin-dufayet.png
+  linkedin: https://www.linkedin.com/in/a-du-fayet/
+- id: info-2
+  name: Tanguy DAVEZE
   role: { fr: Navigation & stratégie, en: Navigation & strategy }
   pole: info
-- id: resp-com
-  name: Prénom Nom
-  role: { fr: Responsable communication, en: Head of communication }
-  pole: com
+  photo: ../../assets/images/team/tanguy-daveze.png
+  linkedin: https://fr.linkedin.com/in/tanguy-daveze-0b9916328 
