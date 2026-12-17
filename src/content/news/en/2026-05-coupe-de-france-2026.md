@@ -43,7 +43,7 @@ Before playing, every robot goes through homologation: referees check its size a
 
 ## Between matches
 
-The rest of the time you’re at the stand, in a big hall where every team works side by side. And there’s the mascot parade, one of the moments everyone looks forward to.
+The rest of the time you’re at the stand, in a big hall where every team works side by side. And there’s the mascot parade.
 
 ![Working at the stand between matches](../../../assets/images/galerie/coupe-2026/img_4376.jpg)
 

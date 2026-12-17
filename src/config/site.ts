@@ -10,12 +10,12 @@ export const site = {
   fullName: 'Association Robotique Centrale Lille',
   // Les textes visibles sont écrits dans les deux langues : { fr: '…', en: '…' }
   tagline: {
-    fr: 'Concevoir et construire des robots de compétition à Centrale Lille.',
-    en: 'Designing and building competition robots at Centrale Lille.',
+    fr: 'L’équipe de robotique de Centrale Lille.',
+    en: 'The Centrale Lille robotics team.',
   },
   description: {
-    fr: "L’ARCL est l’association de robotique de Centrale Lille : des étudiants ingénieurs qui conçoivent des robots autonomes pour la Coupe de France de Robotique.",
-    en: 'ARCL is the robotics association of Centrale Lille: engineering students who design autonomous robots for the French Robotics Cup.',
+    fr: "L’ARCL est l’association de robotique de Centrale Lille. On prépare la Coupe de France de Robotique, où des robots autonomes s’affrontent en matchs de 100 secondes.",
+    en: 'ARCL is the robotics association of Centrale Lille. We are preparing for the French Robotics Cup, where autonomous robots play 100-second matches.',
   },
 
   email: 'pingouincentralebot@gmail.com',

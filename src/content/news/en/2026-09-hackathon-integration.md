@@ -9,11 +9,11 @@ tags: ["Event"]
 
 For the start of the year, we wanted new members to get their hands on a robot on day one. We brought out the LEGO Mindstorms kits and set up the student lounge: work tables around the edge, and a game table in the middle, built to the French Robotics Cup format.
 
-The idea fit in one sentence: in small teams, build a robot, program it, then play with it on the table.
+In small teams, you had to build a robot, program it, then play with it on the table.
 
 ![The student lounge seen from above during the hackathon](../../../assets/images/galerie/hackathon-2026/20260927_153335.jpg)
 
-## Building
+## A two-wheel base, then a gripper or an arm
 
 Most teams started from a two-wheel-drive base around the EV3 brick. Then each one added whatever it thought would help: a gripper, an arm, a sensor at the front.
 
@@ -23,7 +23,7 @@ Most teams started from a two-wheel-drive base around the EV3 brick. Then each o
 
 ![Building a LEGO robot](../../../assets/images/galerie/hackathon-2026/p1090164.jpg)
 
-## Programming
+## Programming with blocks, tuning by trial
 
 The robots are programmed on a laptop with the LEGO software. You snap blocks together (drive, turn, wait for a sensor) instead of writing code. The slow part is tuning distances and angles: change a value, put the robot on the table, try again.
 
@@ -33,9 +33,9 @@ The robots are programmed on a laptop with the LEGO software. You snap blocks to
 
 ![Programming next to the robot](../../../assets/images/galerie/hackathon-2026/p1090322.jpg)
 
-## On the table
+## End-of-day matches
 
-At the end of the day, each team ran its robot on the table, with red balls as game elements. A ranking settled the teams.
+To finish, each team ran its robot on the table, with red balls as game elements. A ranking settled the teams.
 
 ![A LEGO robot pushing a ball across the table](../../../assets/images/galerie/hackathon-2026/p1090217.jpg)
 

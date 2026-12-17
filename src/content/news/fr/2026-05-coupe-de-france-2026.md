@@ -43,7 +43,7 @@ Avant de jouer, chaque robot passe l’homologation : les arbitres vérifient se
 
 ## Entre deux matchs
 
-On passe le reste du temps au stand, dans un grand hall où toutes les équipes travaillent côte à côte. Et il y a la parade des mascottes, un des moments que tout le monde attend.
+On passe le reste du temps au stand, dans un grand hall où toutes les équipes travaillent côte à côte. Et il y a la parade des mascottes.
 
 ![Travail au stand entre deux matchs](../../../assets/images/galerie/coupe-2026/img_4376.jpg)
 
