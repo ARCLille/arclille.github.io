@@ -1,6 +1,7 @@
 ---
 /**
- * Plan coté du robot ARCL-01 (vue de face + vue de dessus), en SVG.
+ * Plan coté d'un robot (vue de face + vue de dessus), en SVG.
+ * Deux plans : `arcl-01` et `robot-2026` (choisi par le champ `plan` du robot).
  * Côte à côte quand la place le permet, l'une sous l'autre sinon.
  * Redessiné à partir des captures CAO : base triangulaire à trois roues
  * omnidirectionnelles, face avant à deux rails, servo AX-12 et courroie.
@@ -16,21 +17,39 @@
  */
 import { getLang, t } from '../i18n';
 interface Spec { id?: string; label: string; value: string }
-interface Props { specs?: Spec[]; name?: string }
-const { specs = [], name = 'Robot' } = Astro.props;
+export type Plan = 'arcl-01' | 'robot-2026';
+interface Props { specs?: Spec[]; name?: string; plan?: Plan }
+const { specs = [], name = 'Robot', plan = 'arcl-01' } = Astro.props;
 const ui = t(getLang(Astro.url)).blueprint;
 // Les annotations retrouvent leur ligne de fiche technique par `id` (identique en FR et EN)
 const find = (id: string) => specs.find((s) => s.id === id);
 const spec = (id: string) => find(id)?.value;
 const label = (id: string) => find(id)?.label ?? id;
 
+// Géométrie propre à chaque plan : points annotés, haut du robot (cote de hauteur),
+// bords gauche/droit de la vue de dessus (cote de largeur).
 // from : point annoté sur le dessin ; to : coude de la ligne de rappel.
-const callouts = [
-  { label: label('sensors'), value: spec('sensors'), from: [612, 154], to: [560, 46], anchor: 'end', d: 1 },
-  { label: label('brain'), value: spec('brain'), from: [648, 253], to: [680, 46], anchor: 'start', d: 2 },
-  { label: label('drive'), value: spec('drive'), from: [648, 362], to: [575, 525], anchor: 'end', d: 3 },
-  { label: label('actuators'), value: spec('actuators'), from: [749, 93], to: [820, 130], anchor: 'start', d: 4 },
-].filter((c) => c.value);
+const geometry = {
+  'arcl-01': {
+    callouts: [
+      { id: 'sensors', from: [612, 154], to: [560, 46], anchor: 'end', d: 1 },
+      { id: 'brain', from: [648, 253], to: [680, 46], anchor: 'start', d: 2 },
+      { id: 'drive', from: [648, 362], to: [575, 525], anchor: 'end', d: 3 },
+      { id: 'actuators', from: [749, 93], to: [820, 130], anchor: 'start', d: 4 },
+    ],
+    top: 130, sizeX: [490.9, 805],
+  },
+  'robot-2026': {
+    callouts: [
+      { id: 'sensors', from: [225, 100], to: [330, 46], anchor: 'start', d: 1 },
+      { id: 'drive', from: [545, 393], to: [575, 525], anchor: 'end', d: 3 },
+    ],
+    top: 83.7, sizeX: [508.1, 788.2],
+  },
+}[plan];
+const callouts = geometry.callouts
+  .map((c) => ({ ...c, label: label(c.id), value: spec(c.id) }))
+  .filter((c) => c.value);
 const height = spec('height');
 const size = spec('size');
 
@@ -51,9 +70,10 @@ const layouts = [
       </marker>
     </defs>
 
-    <!-- ── Vue de face : face avant, rails, servo AX-12, courroie ── -->
     <line class="axis" x1="225.6" y1="70" x2="225.6" y2="460" pathLength="1" />
     <line class="ground" x1="40" y1="440" x2="410" y2="440" pathLength="1" />
+    {plan === 'arcl-01' && (<Fragment>
+    <!-- ── Vue de face : face avant, rails, servo AX-12, courroie ── -->
     <g transform="translate(-4.2 85.5) scale(0.3)">
       <g class="part" style="--d: 0">
         <rect x="222" y="148" width="1083" height="1012" rx="14" pathLength="1" />
@@ -126,13 +146,66 @@ const layouts = [
         <path d="M1062 1160 a38 18 0 0 0 76 0" pathLength="1" />
       </g>
     </g>
+    </Fragment>)}
+    {plan === 'robot-2026' && (<Fragment>
+    <!-- ── Vue de face du robot 2026 : montants alu, LiDAR, arrêt d'urgence, roues omni ── -->
+    <g transform="translate(100.5 78) scale(0.285)">
+      <g class="part" style="--d: 0">
+        <rect x="127" y="270" width="44" height="975" rx="3" pathLength="1" />
+        <rect x="705" y="270" width="44" height="975" rx="3" pathLength="1" />
+        <rect x="118" y="266" width="639" height="12" rx="2" pathLength="1" />
+        <rect x="118" y="1236" width="639" height="12" rx="2" pathLength="1" />
+        <rect x="235" y="280" width="455" height="38" rx="3" pathLength="1" />
+        <rect x="335" y="68" width="205" height="198" rx="6" pathLength="1" />
+        <rect x="387" y="40" width="103" height="28" rx="3" pathLength="1" />
+        <rect x="307" y="28" width="261" height="12" rx="4" pathLength="1" />
+        <rect x="590" y="208" width="72" height="30" rx="8" pathLength="1" />
+        <rect x="598" y="238" width="56" height="28" rx="3" pathLength="1" />
+        <rect x="652" y="140" width="24" height="126" rx="12" pathLength="1" />
+        <circle cx="222" cy="1185" r="85" pathLength="1" />
+        <circle cx="668" cy="1185" r="85" pathLength="1" />
+        <rect x="262" y="1122" width="143" height="110" rx="4" pathLength="1" />
+        <rect x="465" y="1122" width="143" height="110" rx="4" pathLength="1" />
+      </g>
+      <g class="detail" style="--d: 1">
+        <line x1="140" y1="290" x2="140" y2="1228" pathLength="1" />
+        <line x1="158" y1="290" x2="158" y2="1228" pathLength="1" />
+        <line x1="718" y1="290" x2="718" y2="1228" pathLength="1" />
+        <line x1="736" y1="290" x2="736" y2="1228" pathLength="1" />
+        <circle cx="149" cy="350" r="12" pathLength="1" />
+        <circle cx="727" cy="350" r="12" pathLength="1" />
+        <line x1="335" y1="152" x2="540" y2="152" pathLength="1" />
+        <line x1="437" y1="90" x2="437" y2="130" pathLength="1" />
+        <rect x="342" y="20" width="190" height="8" rx="3" pathLength="1" />
+        <rect x="258" y="318" width="64" height="40" rx="3" pathLength="1" />
+        <rect x="340" y="320" width="170" height="26" rx="3" pathLength="1" />
+        <rect x="640" y="278" width="50" height="82" rx="3" pathLength="1" />
+        <circle cx="664" cy="155" r="6" pathLength="1" />
+        <circle cx="664" cy="177" r="6" pathLength="1" />
+        <circle cx="664" cy="199" r="6" pathLength="1" />
+        <circle cx="664" cy="221" r="6" pathLength="1" />
+        <circle cx="664" cy="243" r="6" pathLength="1" />
+        <circle cx="222" cy="1185" r="30" pathLength="1" />
+        <circle cx="668" cy="1185" r="30" pathLength="1" />
+        <circle cx="222" cy="1185" r="9" pathLength="1" />
+        <circle cx="668" cy="1185" r="9" pathLength="1" />
+        <line x1="290" y1="1228" x2="385" y2="1130" pathLength="1" />
+        <line x1="580" y1="1228" x2="485" y2="1130" pathLength="1" />
+        <rect x="320" y="1070" width="10" height="52" rx="2" pathLength="1" />
+        <rect x="543" y="1070" width="10" height="52" rx="2" pathLength="1" />
+        <rect x="118" y="1118" width="9" height="114" rx="2" pathLength="1" />
+        <rect x="748" y="1118" width="9" height="114" rx="2" pathLength="1" />
+      </g>
+    </g>
+
+    </Fragment>)}
 
     {height && (
       <g class="dim" style="--d: 1.8">
         <!-- Hauteur mesurée du sol au haut du châssis : la tirette (en haut à gauche) n'est pas comptée -->
-        <line x1="26" y1="130" x2="58" y2="130" pathLength="1" />
-        <line x1="40" y1="134" x2="40" y2="436" marker-start={`url(#arrow-${L.key})`} marker-end={`url(#arrow-${L.key})`} pathLength="1" />
-        <text x="24" y="285" text-anchor="middle" transform="rotate(-90 24 285)">{height}</text>
+        <line x1="26" y1={geometry.top} x2="58" y2={geometry.top} pathLength="1" />
+        <line x1="40" y1={geometry.top + 4} x2="40" y2="436" marker-start={`url(#arrow-${L.key})`} marker-end={`url(#arrow-${L.key})`} pathLength="1" />
+        <text x="24" y={(geometry.top + 440) / 2} text-anchor="middle" transform={`rotate(-90 24 ${(geometry.top + 440) / 2})`}>{height}</text>
       </g>
     )}
     <text class="view-title" x="225.6" y={L.titleY} text-anchor="middle">{ui.front}</text>
@@ -141,6 +214,7 @@ const layouts = [
     <g transform={L.top}>
       <line class="axis" x1="647.8" y1="70" x2="647.8" y2="460" pathLength="1" />
       <line class="axis" x1="470" y1="253" x2="825" y2="253" pathLength="1" />
+      {plan === 'arcl-01' && (<Fragment>
       <!-- ── Vue de dessus : châssis triangulaire, 3 roues omnidirectionnelles ── -->
       <g transform="translate(418 87) scale(0.3)">
         <g class="part" style="--d: 0.4">
@@ -205,11 +279,95 @@ const layouts = [
           <circle cx="1043" cy="420" r="4.5" pathLength="1" />
         </g>
       </g>
+      </Fragment>)}
+      {plan === 'robot-2026' && (<Fragment>
+      <!-- ── Vue de dessus du robot 2026 : 4 roues omnidirectionnelles en X ── -->
+      <g transform="translate(476.7 65.3) scale(0.285)">
+        <g class="part" style="--d: 0.4">
+          <polygon points="110,160 540,34 650,34 1093,160 1093,1280 110,1280" pathLength="1" />
+          <polyline points="110,296 390,296 400,330 805,330 815,296 1093,296" pathLength="1" />
+          <g transform="translate(380 565) rotate(-45)">
+            <rect x="-115" y="-115" width="230" height="230" rx="8" pathLength="1" />
+            <rect x="-100" y="-300" width="200" height="110" rx="30" pathLength="1" />
+            <rect x="-140" y="-140" width="280" height="12" rx="3" pathLength="1" />
+          </g>
+          <g transform="translate(822 565) rotate(45)">
+            <rect x="-115" y="-115" width="230" height="230" rx="8" pathLength="1" />
+            <rect x="-100" y="-300" width="200" height="110" rx="30" pathLength="1" />
+            <rect x="-140" y="-140" width="280" height="12" rx="3" pathLength="1" />
+          </g>
+          <g transform="translate(380 1000) rotate(-135)">
+            <rect x="-115" y="-115" width="230" height="230" rx="8" pathLength="1" />
+            <rect x="-100" y="-300" width="200" height="110" rx="30" pathLength="1" />
+            <rect x="-140" y="-140" width="280" height="12" rx="3" pathLength="1" />
+          </g>
+          <g transform="translate(822 1000) rotate(135)">
+            <rect x="-115" y="-115" width="230" height="230" rx="8" pathLength="1" />
+            <rect x="-100" y="-300" width="200" height="110" rx="30" pathLength="1" />
+            <rect x="-140" y="-140" width="280" height="12" rx="3" pathLength="1" />
+          </g>
+        </g>
+        <g class="detail" style="--d: 1.3">
+          <g transform="translate(380 565) rotate(-45)">
+            <rect x="-80" y="-80" width="160" height="160" rx="4" pathLength="1" />
+            <line x1="-35" y1="-295" x2="-35" y2="-195" pathLength="1" />
+            <line x1="35" y1="-295" x2="35" y2="-195" pathLength="1" />
+            <line x1="0" y1="-190" x2="0" y2="-128" pathLength="1" />
+          </g>
+          <g transform="translate(822 565) rotate(45)">
+            <rect x="-80" y="-80" width="160" height="160" rx="4" pathLength="1" />
+            <line x1="-35" y1="-295" x2="-35" y2="-195" pathLength="1" />
+            <line x1="35" y1="-295" x2="35" y2="-195" pathLength="1" />
+            <line x1="0" y1="-190" x2="0" y2="-128" pathLength="1" />
+          </g>
+          <g transform="translate(380 1000) rotate(-135)">
+            <rect x="-80" y="-80" width="160" height="160" rx="4" pathLength="1" />
+            <line x1="-35" y1="-295" x2="-35" y2="-195" pathLength="1" />
+            <line x1="35" y1="-295" x2="35" y2="-195" pathLength="1" />
+            <line x1="0" y1="-190" x2="0" y2="-128" pathLength="1" />
+          </g>
+          <g transform="translate(822 1000) rotate(135)">
+            <rect x="-80" y="-80" width="160" height="160" rx="4" pathLength="1" />
+            <line x1="-35" y1="-295" x2="-35" y2="-195" pathLength="1" />
+            <line x1="35" y1="-295" x2="35" y2="-195" pathLength="1" />
+            <line x1="0" y1="-190" x2="0" y2="-128" pathLength="1" />
+          </g>
+          <circle cx="601" cy="575" r="33" pathLength="1" />
+          <circle cx="601" cy="788" r="33" pathLength="1" />
+          <circle cx="601" cy="788" r="6" pathLength="1" />
+          <circle cx="524" cy="105" r="7" pathLength="1" />
+          <circle cx="678" cy="105" r="7" pathLength="1" />
+          <circle cx="601" cy="1059" r="7" pathLength="1" />
+          <circle cx="574" cy="1104" r="7" pathLength="1" />
+          <circle cx="628" cy="1104" r="7" pathLength="1" />
+          <circle cx="156" cy="343" r="9" pathLength="1" />
+          <circle cx="1046" cy="343" r="9" pathLength="1" />
+          <circle cx="156" cy="1233" r="9" pathLength="1" />
+          <circle cx="1046" cy="1233" r="9" pathLength="1" />
+          <circle cx="400" cy="395" r="9" pathLength="1" />
+          <circle cx="800" cy="395" r="9" pathLength="1" />
+          <circle cx="207" cy="587" r="9" pathLength="1" />
+          <circle cx="995" cy="587" r="9" pathLength="1" />
+          <circle cx="351" cy="731" r="9" pathLength="1" />
+          <circle cx="851" cy="731" r="9" pathLength="1" />
+          <circle cx="544" cy="539" r="9" pathLength="1" />
+          <circle cx="659" cy="539" r="9" pathLength="1" />
+          <circle cx="351" cy="846" r="9" pathLength="1" />
+          <circle cx="851" cy="846" r="9" pathLength="1" />
+          <circle cx="207" cy="990" r="9" pathLength="1" />
+          <circle cx="995" cy="990" r="9" pathLength="1" />
+          <circle cx="544" cy="1038" r="9" pathLength="1" />
+          <circle cx="659" cy="1038" r="9" pathLength="1" />
+          <circle cx="400" cy="1182" r="9" pathLength="1" />
+          <circle cx="800" cy="1182" r="9" pathLength="1" />
+        </g>
+      </g>
+      </Fragment>)}
       {size && (
         <g class="dim" style="--d: 2">
-          <line x1="490.9" y1="444" x2="490.9" y2="472" pathLength="1" />
-          <line x1="805" y1="444" x2="805" y2="472" pathLength="1" />
-          <line x1="495" y1="462" x2="801" y2="462" marker-start={`url(#arrow-${L.key})`} marker-end={`url(#arrow-${L.key})`} pathLength="1" />
+          <line x1={geometry.sizeX[0]} y1="444" x2={geometry.sizeX[0]} y2="472" pathLength="1" />
+          <line x1={geometry.sizeX[1]} y1="444" x2={geometry.sizeX[1]} y2="472" pathLength="1" />
+          <line x1={geometry.sizeX[0] + 4} y1="462" x2={geometry.sizeX[1] - 4} y2="462" marker-start={`url(#arrow-${L.key})`} marker-end={`url(#arrow-${L.key})`} pathLength="1" />
           <text x="647.8" y="492" text-anchor="middle">{size}</text>
         </g>
       )}

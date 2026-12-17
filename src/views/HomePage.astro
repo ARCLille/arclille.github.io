@@ -10,7 +10,7 @@ import Gallery from '../components/Gallery.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../config/site';
 import { getLang, link, slugOf, inLang, tr, t } from '../i18n';
-import atelier from '../assets/images/home/atelier.jpg';
+import atelier from '../assets/images/galerie/hackathon-2026/photo_groupe.jpg';
 
 const lang = getLang(Astro.url);
 const ui = t(lang);
@@ -42,7 +42,7 @@ const cols = [1, 2, 3, 4, 5, 6];
             </div>
           </div>
 
-          {robot && <div class="hero__drawing"><RobotBlueprint specs={robot.data.specs} name={robot.data.name} /></div>}
+          {robot?.data.plan && <div class="hero__drawing"><RobotBlueprint specs={robot.data.specs} name={robot.data.name} plan={robot.data.plan} /></div>}
 
           <div class="hero__foot">
             <ol class="notes">
@@ -89,16 +89,27 @@ const cols = [1, 2, 3, 4, 5, 6];
         </dl>
         <a class="btn btn--ghost" href={link('team', lang)}>{h.meetTeam} <Icon name="arrow" /></a>
       </div>
-      <figure class="photo">
+      <figure class="photo photo--wide">
         <Image src={atelier} alt={h.workshopAlt} widths={[600, 1000]} sizes="(max-width: 900px) 100vw, 560px" />
         <figcaption class="mono">{h.workshopCaption}</figcaption>
       </figure>
     </div>
   </section>
 
+  <!-- ═══ Partenaires ═══ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <h2>{h.sponsorsTitle}</h2>
+        <p>{h.sponsorsText}</p>
+      </div>
+      <SponsorLogos compact />
+    </div>
+  </section>
+
   <!-- ═══ Le robot ═══ -->
   {robot && (
-    <section class="section">
+    <section class="section section--sheet">
       <div class="container split split--reverse">
         <div>
           <p class="robot-status"><span class="tag">{ui.status[robot.data.status]}</span> <span class="mono">{ui.season} {robot.data.season}</span></p>
@@ -117,7 +128,7 @@ const cols = [1, 2, 3, 4, 5, 6];
   )}
 
   <!-- ═══ Actualités ═══ -->
-  <section class="section section--sheet">
+  <section class="section">
     <div class="container">
       <div class="section-row">
         <div class="section-head"><h2>{h.newsTitle}</h2></div>
@@ -128,24 +139,13 @@ const cols = [1, 2, 3, 4, 5, 6];
   </section>
 
   <!-- ═══ Galerie (aperçu) ═══ -->
-  <section class="section">
+  <section class="section section--sheet">
     <div class="container">
       <div class="section-row">
         <div class="section-head"><h2>{h.galleryTitle}</h2></div>
         <a class="btn btn--ghost" href={link('gallery', lang)}>{h.seeGallery} <Icon name="arrow" /></a>
       </div>
       <Gallery limit={6} filters={false} />
-    </div>
-  </section>
-
-  <!-- ═══ Partenaires ═══ -->
-  <section class="section section--sheet">
-    <div class="container">
-      <div class="section-head section-head--center">
-        <h2>{h.sponsorsTitle}</h2>
-        <p>{h.sponsorsText}</p>
-      </div>
-      <SponsorLogos compact />
     </div>
   </section>
 
@@ -210,6 +210,7 @@ const cols = [1, 2, 3, 4, 5, 6];
   .poles { margin: 2rem 0 2.25rem; }
   .photo { margin: 0; }
   .photo img { border-radius: var(--radius); aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+  .photo--wide img { aspect-ratio: 16 / 9; }
   .photo figcaption { margin-top: 0.75rem; color: var(--ink-soft); }
   .robot-status { display: flex; align-items: center; gap: 0.75rem; color: var(--ink-soft); margin-bottom: 1rem; }
   .split .spec-list { margin-bottom: 2.25rem; }

@@ -34,8 +34,8 @@ const { Content } = await render(robot);
     <section class="section section--sheet">
       <div class="container">
         <div class="section-head"><h2>{r.specs}</h2></div>
-        <div class="tech">
-          <div class="tech__plan blueprint-ground"><RobotBlueprint specs={d.specs} name={d.name} /></div>
+        <div class:list={["tech", { "tech--plan": d.plan }]}>
+          {d.plan && <div class="tech__plan blueprint-ground"><RobotBlueprint specs={d.specs} name={d.name} plan={d.plan} /></div>}
           <dl class="spec-list">
             {d.specs.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
           </dl>
@@ -73,7 +73,7 @@ const { Content } = await render(robot);
 <style>
   .robot-hero { padding-block: 3rem 4.5rem; }
   .tech { display: grid; gap: 2.5rem; align-items: center; }
-  @media (min-width: 1000px) { .tech { grid-template-columns: 1.4fr 1fr; } }
+  @media (min-width: 1000px) { .tech--plan { grid-template-columns: 1.4fr 1fr; } }
   /* Clair : le plan est tracé directement sur la section blanche.
      Sombre : il devient un tirage bleu encadré. */
   :global(:root[data-theme='dark']) .tech__plan { padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.25rem, 3vw, 2.25rem) 1.25rem; border: 1px solid var(--bp-deep); border-radius: 2px; }

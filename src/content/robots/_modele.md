@@ -9,6 +9,7 @@ summary: "Une phrase de présentation."
 cover: ../../../assets/images/robot/arcl-01.jpg
 coverAlt: "Description de la photo"
 current: false               # true = robot mis en avant sur l'accueil (un seul à la fois)
+# plan: arcl-01              # plan coté (src/components/RobotBlueprint.astro) ; sans plan, seule la fiche technique s'affiche
 photos: []
 specs:
   - { id: size, label: "Dimensions", value: "…" }   # id : height, size, drive, brain, sensors, actuators (annotations du plan)

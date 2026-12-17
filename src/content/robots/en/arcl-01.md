@@ -3,13 +3,12 @@ name: "ARCL-01"
 season: "2026-2027"
 competition: "French Robotics Cup 2027"
 status: "En conception"
-summary: "Our first autonomous robot, designed to be reused from one season to the next."
-cover: ../../../assets/images/robot/arcl-01.jpg
-coverAlt: "The ARCL-01 robot"
+summary: "The robot we are designing for the 2027 French Robotics Cup. For now, it exists in CAD."
+cover: ../../../assets/images/robot/arcl-01-cao.png
+coverAlt: "CAD model of the ARCL-01 robot"
 current: true
-photos:
-  - { src: ../../../assets/images/robot/arcl-01-detail.jpg, alt: "Close-up of ARCL-01's mechanics" }
-  - { src: ../../../assets/images/home/atelier.jpg, alt: "The team at work in the workshop" }
+plan: arcl-01
+photos: []
 specs:
   - { id: size, label: "Dimensions", value: "Perimeter ≤ 120 cm" }
   - { id: height, label: "Height", value: "≤ 35 cm" }
@@ -23,7 +22,7 @@ results: []
 
 *Sample content: to be replaced with the real presentation of the robot.*
 
-**ARCL-01** is the association's first robot. It is built on a reusable mobile base, onto which we attach actuator modules specific to each year's rules.
+**ARCL-01** is the robot we are designing for the 2027 Cup: the image above is its CAD model, and it hasn't been built yet. It follows our [2026 Cup robot](/en/robot/robot-2026/). It is built on a reusable mobile base, onto which we attach actuator modules specific to each year's rules.
 
 ## Architecture
 

@@ -53,6 +53,8 @@ const robots = defineCollection({
       specs: z.array(z.object({ id: z.string().optional(), label: z.string(), value: z.string() })).default([]),
       results: z.array(z.string()).default([]),
       current: z.boolean().default(false),
+      // plan (facultatif) : plan coté dessiné dans RobotBlueprint.astro
+      plan: z.enum(['arcl-01', 'robot-2026']).optional(),
     }),
 });
 

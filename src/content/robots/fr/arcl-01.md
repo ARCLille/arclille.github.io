@@ -3,13 +3,12 @@ name: "ARCL-01"
 season: "2026-2027"
 competition: "Coupe de France de Robotique 2027"
 status: "En conception"
-summary: "Notre premier robot autonome, conçu pour resservir d’une saison à l’autre."
-cover: ../../../assets/images/robot/arcl-01.jpg
-coverAlt: "Le robot ARCL-01"
+summary: "Le robot que nous concevons pour la Coupe de France 2027. Pour l’instant, il existe en CAO."
+cover: ../../../assets/images/robot/arcl-01-cao.png
+coverAlt: "Modèle CAO du robot ARCL-01"
 current: true
-photos:
-  - { src: ../../../assets/images/robot/arcl-01-detail.jpg, alt: "Détail de la mécanique d’ARCL-01" }
-  - { src: ../../../assets/images/home/atelier.jpg, alt: "L’équipe au travail dans l’atelier" }
+plan: arcl-01
+photos: []
 specs:
   - { id: size, label: "Dimensions", value: "Périmètre ≤ 120 cm" }
   - { id: height, label: "Hauteur", value: "≤ 35 cm" }
@@ -23,7 +22,7 @@ results: []
 
 *Contenu d’exemple : à remplacer par la vraie présentation du robot.*
 
-**ARCL-01** est le premier robot de l’association. Il repose sur une base roulante réutilisable, sur laquelle on fixe des modules d’actionneurs propres à chaque règlement.
+**ARCL-01** est le robot que nous concevons pour la Coupe 2027 : l’image ci-dessus est sa maquette CAO, il n’est pas encore fabriqué. Il succède au [robot de la Coupe 2026](/robot/robot-2026/). Il repose sur une base roulante réutilisable, sur laquelle on fixe des modules d’actionneurs propres à chaque règlement.
 
 ## Architecture
 

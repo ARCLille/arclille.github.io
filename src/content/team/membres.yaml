@@ -48,6 +48,12 @@
   pole: elec
   photo: ../../assets/images/team/virgil-stefan.jpeg
   linkedin: https://www.linkedin.com/in/virgil-stefan/
+- id: elec-2
+  name: Yacine HACHIBA
+  role: { fr: Cartes électroniques, en: Circuit boards }
+  pole: elec
+  photo: ../../assets/images/team/yacine-hachiba.jpeg
+  linkedin: https://www.linkedin.com/in/yacine-hachiba-156849328/
 - id: resp-info
   name: Axel PARIS
   role: { fr: Responsable informatique, en: Head of software }

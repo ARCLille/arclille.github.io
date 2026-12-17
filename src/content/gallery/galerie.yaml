@@ -4,44 +4,410 @@
 #  - alt, caption, album : en français (fr) et en anglais (en)
 #  Déposer les photos dans src/assets/images/galerie/ : elles sont
 #  automatiquement compressées et redimensionnées au build.
+#  L’ordre du fichier = l’ordre d’affichage ; les 6 premières
+#  photos apparaissent sur la page d’accueil.
 # ───────────────────────────────────────────────────────────
-- id: photo-1
-  image: ../../assets/images/galerie/photo-1.jpg
-  alt: { fr: "Séance de CAO en équipe", en: "Team CAD session" }
-  caption: { fr: "Séance de CAO en équipe", en: "Team CAD session" }
-  album: { fr: Atelier, en: Workshop }
-- id: photo-2
-  image: ../../assets/images/galerie/photo-2.jpg
-  alt: { fr: "Usinage d’une pièce", en: "Machining a part" }
-  caption: { fr: "Usinage d’une pièce", en: "Machining a part" }
-  album: { fr: Atelier, en: Workshop }
-- id: photo-3
-  image: ../../assets/images/galerie/photo-3.jpg
-  alt: { fr: "Forum des associations", en: "Student clubs fair" }
-  caption: { fr: "Forum des associations", en: "Student clubs fair" }
-  album: { fr: Événements, en: Events }
-- id: photo-4
-  image: ../../assets/images/galerie/photo-4.jpg
-  alt: { fr: "Premiers tours de roue", en: "First wheel turns" }
-  caption: { fr: "Premiers tours de roue", en: "First wheel turns" }
-  album: { fr: Robot, en: Robot }
-- id: photo-5
-  image: ../../assets/images/galerie/photo-5.jpg
-  alt: { fr: "Présentation aux partenaires", en: "Presentation to partners" }
-  caption: { fr: "Présentation aux partenaires", en: "Presentation to partners" }
-  album: { fr: Événements, en: Events }
-- id: photo-6
-  image: ../../assets/images/galerie/photo-6.jpg
-  alt: { fr: "Tests sur table", en: "Table tests" }
-  caption: { fr: "Tests sur table", en: "Table tests" }
-  album: { fr: Robot, en: Robot }
-- id: photo-7
-  image: ../../assets/images/galerie/photo-7.jpg
-  alt: { fr: "Soudure des cartes", en: "Soldering the boards" }
-  caption: { fr: "Soudure des cartes", en: "Soldering the boards" }
-  album: { fr: Atelier, en: Workshop }
-- id: photo-8
-  image: ../../assets/images/galerie/photo-8.jpg
-  alt: { fr: "Soirée de lancement", en: "Launch evening" }
-  caption: { fr: "Soirée de lancement", en: "Launch evening" }
-  album: { fr: Événements, en: Events }
+- id: hackathon-2026-photo-groupe
+  image: ../../assets/images/galerie/hackathon-2026/photo_groupe.jpg
+  alt: { fr: "Photo de groupe autour de la table de jeu, à la fin du hackathon", en: "Group photo around the game table at the end of the hackathon" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: coupe-2026-20260516_110528
+  image: ../../assets/images/galerie/coupe-2026/20260516_110528.jpg
+  alt: { fr: "Match sur la scène principale de la Coupe de France de Robotique", en: "Match on the main stage of the French Robotics Cup" }
+  album: { fr: "Coupe de France 2026", en: "French Robotics Cup 2026" }
+- id: coupe-2026-img_4380
+  image: ../../assets/images/galerie/coupe-2026/img_4380.jpg
+  alt: { fr: "L’équipe règle le robot sur une table d’essai", en: "The team tuning the robot on a practice table" }
+  album: { fr: "Coupe de France 2026", en: "French Robotics Cup 2026" }
+- id: hackathon-2026-20260927_153335
+  image: ../../assets/images/galerie/hackathon-2026/20260927_153335.jpg
+  alt: { fr: "Vue d’en haut du foyer pendant le hackathon", en: "The student lounge seen from above during the hackathon" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: coupe-2026-img_4387
+  image: ../../assets/images/galerie/coupe-2026/img_4387.jpg
+  alt: { fr: "Parade des mascottes devant les tables de jeu", en: "Mascot parade in front of the game tables" }
+  album: { fr: "Coupe de France 2026", en: "French Robotics Cup 2026" }
+- id: hackathon-2026-p1090166
+  image: ../../assets/images/galerie/hackathon-2026/p1090166.jpg
+  alt: { fr: "Pouce levé, robot LEGO en main", en: "Thumbs up, LEGO robot in hand" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: coupe-2026-20260513_210322
+  image: ../../assets/images/galerie/coupe-2026/20260513_210322.jpg
+  alt: { fr: "La salle des matchs, avec les tables de jeu et les écrans", en: "The match hall, with the game tables and screens" }
+  album: { fr: "Coupe de France 2026", en: "French Robotics Cup 2026" }
+- id: coupe-2026-20260516_090421
+  image: ../../assets/images/galerie/coupe-2026/20260516_090421.jpg
+  alt: { fr: "Le robot sur la table, à côté des éléments de jeu", en: "The robot on the table, next to the game elements" }
+  album: { fr: "Coupe de France 2026", en: "French Robotics Cup 2026" }
+- id: coupe-2026-img_4382
+  image: ../../assets/images/galerie/coupe-2026/img_4382.jpg
+  alt: { fr: "Assemblage d’une pièce en plexiglas orange au stand", en: "Assembling an orange acrylic part at the stand" }
+  album: { fr: "Coupe de France 2026", en: "French Robotics Cup 2026" }
+- id: coupe-2026-img_4383
+  image: ../../assets/images/galerie/coupe-2026/img_4383.jpg
+  alt: { fr: "Montage du châssis en plexiglas", en: "Fitting the acrylic chassis" }
+  album: { fr: "Coupe de France 2026", en: "French Robotics Cup 2026" }
+- id: coupe-2026-img_4381
+  image: ../../assets/images/galerie/coupe-2026/img_4381.jpg
+  alt: { fr: "Soudure d’une carte électronique au stand", en: "Soldering a circuit board at the stand" }
+  album: { fr: "Coupe de France 2026", en: "French Robotics Cup 2026" }
+- id: coupe-2026-20260514_120751
+  image: ../../assets/images/galerie/coupe-2026/20260514_120751.jpg
+  alt: { fr: "La structure du robot en cours de montage", en: "The robot frame being assembled" }
+  album: { fr: "Coupe de France 2026", en: "French Robotics Cup 2026" }
+- id: coupe-2026-20260513_205525
+  image: ../../assets/images/galerie/coupe-2026/20260513_205525.jpg
+  alt: { fr: "Le robot sur la table du stand", en: "The robot on the stand table" }
+  album: { fr: "Coupe de France 2026", en: "French Robotics Cup 2026" }
+- id: coupe-2026-20260514_231540
+  image: ../../assets/images/galerie/coupe-2026/20260514_231540.jpg
+  alt: { fr: "Essais sur la table d’entraînement, tard le soir", en: "Late-night tests on the practice table" }
+  album: { fr: "Coupe de France 2026", en: "French Robotics Cup 2026" }
+- id: coupe-2026-old-robot
+  image: ../../assets/images/galerie/coupe-2026/Old_robot.jpg
+  alt: { fr: "Réglages du robot sur la table d’entraînement", en: "Adjusting the robot on the practice table" }
+  album: { fr: "Coupe de France 2026", en: "French Robotics Cup 2026" }
+- id: coupe-2026-img_4375
+  image: ../../assets/images/galerie/coupe-2026/img_4375.jpg
+  alt: { fr: "Le stand de l’équipe dans le hall des équipes", en: "The team stand in the pits" }
+  album: { fr: "Coupe de France 2026", en: "French Robotics Cup 2026" }
+- id: coupe-2026-img_4376
+  image: ../../assets/images/galerie/coupe-2026/img_4376.jpg
+  alt: { fr: "Travail au stand entre deux matchs", en: "Working at the stand between matches" }
+  album: { fr: "Coupe de France 2026", en: "French Robotics Cup 2026" }
+- id: coupe-2026-img_4384
+  image: ../../assets/images/galerie/coupe-2026/img_4384.jpg
+  alt: { fr: "Selfie au stand", en: "Selfie at the stand" }
+  album: { fr: "Coupe de France 2026", en: "French Robotics Cup 2026" }
+- id: coupe-2026-img_4385
+  image: ../../assets/images/galerie/coupe-2026/img_4385.jpg
+  alt: { fr: "Le robot pendant l’homologation", en: "The robot during homologation" }
+  album: { fr: "Coupe de France 2026", en: "French Robotics Cup 2026" }
+- id: coupe-2026-img_4386
+  image: ../../assets/images/galerie/coupe-2026/img_4386.jpg
+  alt: { fr: "Le robot terminé", en: "The finished robot" }
+  album: { fr: "Coupe de France 2026", en: "French Robotics Cup 2026" }
+- id: coupe-2026-img_4388
+  image: ../../assets/images/galerie/coupe-2026/img_4388.jpg
+  alt: { fr: "Les mascottes des équipes sur la scène", en: "Team mascots on stage" }
+  album: { fr: "Coupe de France 2026", en: "French Robotics Cup 2026" }
+- id: coupe-2026-20260513_125141
+  image: ../../assets/images/galerie/coupe-2026/20260513_125141.jpg
+  alt: { fr: "Sur la route de la Coupe, le robot dans la voiture", en: "On the road to the Cup, the robot in the car" }
+  album: { fr: "Coupe de France 2026", en: "French Robotics Cup 2026" }
+- id: hackathon-2026-20260927_153309
+  image: ../../assets/images/galerie/hackathon-2026/20260927_153309.jpg
+  alt: { fr: "Les équipes au travail dans le foyer", en: "Teams at work in the student lounge" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090217
+  image: ../../assets/images/galerie/hackathon-2026/p1090217.jpg
+  alt: { fr: "Un robot LEGO pousse une balle sur la table", en: "A LEGO robot pushing a ball across the table" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090216
+  image: ../../assets/images/galerie/hackathon-2026/p1090216.jpg
+  alt: { fr: "Essai d’un robot sur la table de jeu", en: "Testing a robot on the game table" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090246
+  image: ../../assets/images/galerie/hackathon-2026/p1090246.jpg
+  alt: { fr: "Robot LEGO EV3 sur un tapis de jeu", en: "LEGO EV3 robot on a game mat" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090221
+  image: ../../assets/images/galerie/hackathon-2026/p1090221.jpg
+  alt: { fr: "Robot équipé d’une pince", en: "Robot fitted with a gripper" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-20260927_153105
+  image: ../../assets/images/galerie/hackathon-2026/20260927_153105.jpg
+  alt: { fr: "Montage d’un robot LEGO", en: "Building a LEGO robot" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-20260927_153110
+  image: ../../assets/images/galerie/hackathon-2026/20260927_153110.jpg
+  alt: { fr: "Un robot prend forme", en: "A robot taking shape" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-20260927_153121
+  image: ../../assets/images/galerie/hackathon-2026/20260927_153121.jpg
+  alt: { fr: "Robot branché à l’ordinateur", en: "Robot plugged into a laptop" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-20260927_153144
+  image: ../../assets/images/galerie/hackathon-2026/20260927_153144.jpg
+  alt: { fr: "Réglage d’un bras sur le tapis de jeu", en: "Adjusting an arm on the game mat" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-20260927_153205
+  image: ../../assets/images/galerie/hackathon-2026/20260927_153205.jpg
+  alt: { fr: "Robot posé sur la table, prêt à être programmé", en: "Robot on the table, ready to be programmed" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-20260927_153218
+  image: ../../assets/images/galerie/hackathon-2026/20260927_153218.jpg
+  alt: { fr: "Robot sur la table de jeu, face aux marqueurs", en: "Robot on the game table, facing the markers" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-20260927_153219
+  image: ../../assets/images/galerie/hackathon-2026/20260927_153219.jpg
+  alt: { fr: "Départ d’un robot sur la table de jeu", en: "A robot starting on the game table" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-20260927_153221
+  image: ../../assets/images/galerie/hackathon-2026/20260927_153221.jpg
+  alt: { fr: "Programme du robot à l’écran", en: "The robot’s program on screen" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090083
+  image: ../../assets/images/galerie/hackathon-2026/p1090083.jpg
+  alt: { fr: "Construction d’un robot LEGO", en: "Building a LEGO robot" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090098
+  image: ../../assets/images/galerie/hackathon-2026/p1090098.jpg
+  alt: { fr: "Construction d’un robot LEGO", en: "Building a LEGO robot" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090099
+  image: ../../assets/images/galerie/hackathon-2026/p1090099.jpg
+  alt: { fr: "Une équipe au travail", en: "A team at work" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090100
+  image: ../../assets/images/galerie/hackathon-2026/p1090100.jpg
+  alt: { fr: "Programmation du robot sur ordinateur", en: "Programming the robot on a laptop" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090101
+  image: ../../assets/images/galerie/hackathon-2026/p1090101.jpg
+  alt: { fr: "Programmation du robot sur ordinateur", en: "Programming the robot on a laptop" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090102
+  image: ../../assets/images/galerie/hackathon-2026/p1090102.jpg
+  alt: { fr: "Une équipe au travail", en: "A team at work" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090107
+  image: ../../assets/images/galerie/hackathon-2026/p1090107.jpg
+  alt: { fr: "Programmation du robot sur ordinateur", en: "Programming the robot on a laptop" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090111
+  image: ../../assets/images/galerie/hackathon-2026/p1090111.jpg
+  alt: { fr: "Une équipe au travail", en: "A team at work" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090115
+  image: ../../assets/images/galerie/hackathon-2026/p1090115.jpg
+  alt: { fr: "Programmation du robot sur ordinateur", en: "Programming the robot on a laptop" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090117
+  image: ../../assets/images/galerie/hackathon-2026/p1090117.jpg
+  alt: { fr: "Participant pendant le hackathon", en: "Participant during the hackathon" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090118
+  image: ../../assets/images/galerie/hackathon-2026/p1090118.jpg
+  alt: { fr: "Programmation du robot sur ordinateur", en: "Programming the robot on a laptop" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090124
+  image: ../../assets/images/galerie/hackathon-2026/p1090124.jpg
+  alt: { fr: "Construction d’un robot LEGO", en: "Building a LEGO robot" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090127
+  image: ../../assets/images/galerie/hackathon-2026/p1090127.jpg
+  alt: { fr: "Construction d’un robot LEGO", en: "Building a LEGO robot" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090128
+  image: ../../assets/images/galerie/hackathon-2026/p1090128.jpg
+  alt: { fr: "Essais sur la table de jeu", en: "Tests on the game table" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090129
+  image: ../../assets/images/galerie/hackathon-2026/p1090129.jpg
+  alt: { fr: "Construction d’un robot LEGO", en: "Building a LEGO robot" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090140
+  image: ../../assets/images/galerie/hackathon-2026/p1090140.jpg
+  alt: { fr: "Participant pendant le hackathon", en: "Participant during the hackathon" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090141
+  image: ../../assets/images/galerie/hackathon-2026/p1090141.jpg
+  alt: { fr: "Une équipe au travail", en: "A team at work" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090142
+  image: ../../assets/images/galerie/hackathon-2026/p1090142.jpg
+  alt: { fr: "Une équipe au travail", en: "A team at work" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090143
+  image: ../../assets/images/galerie/hackathon-2026/p1090143.jpg
+  alt: { fr: "Une équipe au travail", en: "A team at work" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090147
+  image: ../../assets/images/galerie/hackathon-2026/p1090147.jpg
+  alt: { fr: "Construction d’un robot LEGO", en: "Building a LEGO robot" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090149
+  image: ../../assets/images/galerie/hackathon-2026/p1090149.jpg
+  alt: { fr: "Participant pendant le hackathon", en: "Participant during the hackathon" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090154
+  image: ../../assets/images/galerie/hackathon-2026/p1090154.jpg
+  alt: { fr: "Participant pendant le hackathon", en: "Participant during the hackathon" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090164
+  image: ../../assets/images/galerie/hackathon-2026/p1090164.jpg
+  alt: { fr: "Construction d’un robot LEGO", en: "Building a LEGO robot" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090165
+  image: ../../assets/images/galerie/hackathon-2026/p1090165.jpg
+  alt: { fr: "Programmation du robot sur ordinateur", en: "Programming the robot on a laptop" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090167
+  image: ../../assets/images/galerie/hackathon-2026/p1090167.jpg
+  alt: { fr: "Construction d’un robot LEGO", en: "Building a LEGO robot" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090172
+  image: ../../assets/images/galerie/hackathon-2026/p1090172.jpg
+  alt: { fr: "Programmation du robot sur ordinateur", en: "Programming the robot on a laptop" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090174
+  image: ../../assets/images/galerie/hackathon-2026/p1090174.jpg
+  alt: { fr: "Une équipe au travail", en: "A team at work" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090175
+  image: ../../assets/images/galerie/hackathon-2026/p1090175.jpg
+  alt: { fr: "Une équipe au travail", en: "A team at work" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090179
+  image: ../../assets/images/galerie/hackathon-2026/p1090179.jpg
+  alt: { fr: "Construction d’un robot LEGO", en: "Building a LEGO robot" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090180
+  image: ../../assets/images/galerie/hackathon-2026/p1090180.jpg
+  alt: { fr: "Construction d’un robot LEGO", en: "Building a LEGO robot" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090183
+  image: ../../assets/images/galerie/hackathon-2026/p1090183.jpg
+  alt: { fr: "Programmation du robot sur ordinateur", en: "Programming the robot on a laptop" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090184
+  image: ../../assets/images/galerie/hackathon-2026/p1090184.jpg
+  alt: { fr: "Une équipe au travail", en: "A team at work" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090185
+  image: ../../assets/images/galerie/hackathon-2026/p1090185.jpg
+  alt: { fr: "Une équipe au travail", en: "A team at work" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090191
+  image: ../../assets/images/galerie/hackathon-2026/p1090191.jpg
+  alt: { fr: "Construction d’un robot LEGO", en: "Building a LEGO robot" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090195
+  image: ../../assets/images/galerie/hackathon-2026/p1090195.jpg
+  alt: { fr: "Construction d’un robot LEGO", en: "Building a LEGO robot" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090205
+  image: ../../assets/images/galerie/hackathon-2026/p1090205.jpg
+  alt: { fr: "Une équipe au travail", en: "A team at work" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090206
+  image: ../../assets/images/galerie/hackathon-2026/p1090206.jpg
+  alt: { fr: "Une équipe au travail", en: "A team at work" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090207
+  image: ../../assets/images/galerie/hackathon-2026/p1090207.jpg
+  alt: { fr: "Programmation du robot sur ordinateur", en: "Programming the robot on a laptop" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090208
+  image: ../../assets/images/galerie/hackathon-2026/p1090208.jpg
+  alt: { fr: "Programmation du robot sur ordinateur", en: "Programming the robot on a laptop" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090210
+  image: ../../assets/images/galerie/hackathon-2026/p1090210.jpg
+  alt: { fr: "Construction d’un robot LEGO", en: "Building a LEGO robot" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090211
+  image: ../../assets/images/galerie/hackathon-2026/p1090211.jpg
+  alt: { fr: "Construction d’un robot LEGO", en: "Building a LEGO robot" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090214
+  image: ../../assets/images/galerie/hackathon-2026/p1090214.jpg
+  alt: { fr: "Construction d’un robot LEGO", en: "Building a LEGO robot" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090218
+  image: ../../assets/images/galerie/hackathon-2026/p1090218.jpg
+  alt: { fr: "Essais sur la table de jeu", en: "Tests on the game table" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090225
+  image: ../../assets/images/galerie/hackathon-2026/p1090225.jpg
+  alt: { fr: "Construction d’un robot LEGO", en: "Building a LEGO robot" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090234
+  image: ../../assets/images/galerie/hackathon-2026/p1090234.jpg
+  alt: { fr: "Programmation du robot sur ordinateur", en: "Programming the robot on a laptop" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090242
+  image: ../../assets/images/galerie/hackathon-2026/p1090242.jpg
+  alt: { fr: "Construction d’un robot LEGO", en: "Building a LEGO robot" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090255
+  image: ../../assets/images/galerie/hackathon-2026/p1090255.jpg
+  alt: { fr: "Participant pendant le hackathon", en: "Participant during the hackathon" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090256
+  image: ../../assets/images/galerie/hackathon-2026/p1090256.jpg
+  alt: { fr: "Participant pendant le hackathon", en: "Participant during the hackathon" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090265
+  image: ../../assets/images/galerie/hackathon-2026/p1090265.jpg
+  alt: { fr: "Le foyer pendant le hackathon", en: "The student lounge during the hackathon" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090269
+  image: ../../assets/images/galerie/hackathon-2026/p1090269.jpg
+  alt: { fr: "Construction d’un robot LEGO", en: "Building a LEGO robot" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090272
+  image: ../../assets/images/galerie/hackathon-2026/p1090272.jpg
+  alt: { fr: "Construction d’un robot LEGO", en: "Building a LEGO robot" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090281
+  image: ../../assets/images/galerie/hackathon-2026/p1090281.jpg
+  alt: { fr: "Le foyer pendant le hackathon", en: "The student lounge during the hackathon" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090282
+  image: ../../assets/images/galerie/hackathon-2026/p1090282.jpg
+  alt: { fr: "Le foyer pendant le hackathon", en: "The student lounge during the hackathon" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090285
+  image: ../../assets/images/galerie/hackathon-2026/p1090285.jpg
+  alt: { fr: "Programmation du robot sur ordinateur", en: "Programming the robot on a laptop" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090290
+  image: ../../assets/images/galerie/hackathon-2026/p1090290.jpg
+  alt: { fr: "Construction d’un robot LEGO", en: "Building a LEGO robot" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090292
+  image: ../../assets/images/galerie/hackathon-2026/p1090292.jpg
+  alt: { fr: "Une équipe au travail", en: "A team at work" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090294
+  image: ../../assets/images/galerie/hackathon-2026/p1090294.jpg
+  alt: { fr: "Essais sur la table de jeu", en: "Tests on the game table" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090301
+  image: ../../assets/images/galerie/hackathon-2026/p1090301.jpg
+  alt: { fr: "Programmation du robot sur ordinateur", en: "Programming the robot on a laptop" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090304
+  image: ../../assets/images/galerie/hackathon-2026/p1090304.jpg
+  alt: { fr: "Une équipe au travail", en: "A team at work" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090306
+  image: ../../assets/images/galerie/hackathon-2026/p1090306.jpg
+  alt: { fr: "Programmation du robot sur ordinateur", en: "Programming the robot on a laptop" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090322
+  image: ../../assets/images/galerie/hackathon-2026/p1090322.jpg
+  alt: { fr: "Programmation du robot sur ordinateur", en: "Programming the robot on a laptop" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090324
+  image: ../../assets/images/galerie/hackathon-2026/p1090324.jpg
+  alt: { fr: "Programmation du robot sur ordinateur", en: "Programming the robot on a laptop" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-nono-content
+  image: ../../assets/images/galerie/hackathon-2026/nono_content.jpg
+  alt: { fr: "Programmation du robot sur ordinateur", en: "Programming the robot on a laptop" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090331
+  image: ../../assets/images/galerie/hackathon-2026/p1090331.jpg
+  alt: { fr: "Programmation du robot sur ordinateur", en: "Programming the robot on a laptop" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090332
+  image: ../../assets/images/galerie/hackathon-2026/p1090332.jpg
+  alt: { fr: "Essais sur la table de jeu", en: "Tests on the game table" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
+- id: hackathon-2026-p1090334
+  image: ../../assets/images/galerie/hackathon-2026/p1090334.jpg
+  alt: { fr: "Participant pendant le hackathon", en: "Participant during the hackathon" }
+  album: { fr: "Hackathon 2026", en: "Hackathon 2026" }
