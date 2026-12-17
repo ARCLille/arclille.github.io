@@ -52,7 +52,6 @@ const isActive = (href: string) => {
           );
         })}
       </ul>
-      <a class="btn btn--primary site-nav__cta" href={link(site.navCta.page, lang)}>{tr(site.navCta.label, lang)}</a>
     </nav>
   </div>
 </header>
@@ -119,7 +118,6 @@ const isActive = (href: string) => {
   .site-nav ul a:hover { color: var(--ink); }
   .site-nav ul a:hover::after, .site-nav ul a[aria-current='page']::after { transform: scaleX(1); }
   .site-nav ul a[aria-current='page'] { color: var(--ink); font-weight: 600; }
-  .site-nav__cta { min-height: 42px; padding: 0.55rem 1.1rem; font-size: 0.95rem; }
 
   .menu-toggle { display: none; }
 
