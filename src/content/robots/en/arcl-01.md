@@ -13,14 +13,12 @@ specs:
   - { id: size, label: "Dimensions", value: "Perimeter ≤ 120 cm" }
   - { id: height, label: "Height", value: "≤ 35 cm" }
   - { id: drive, label: "Drive", value: "Holonomic base, 3 omni wheels" }
+  - { id: sensors, label: "Sensors", value: "LiDAR, encoders, contact sensors" }
   - { id: brain, label: "Brain", value: "Raspberry Pi running ROS 2" }
   - { id: actuators, label: "Actuators", value: "Suction cups" }
-  - { id: sensors, label: "Sensors", value: "LiDAR, encoders, contact sensors" }
   - { id: autonomy, label: "Autonomy", value: "100 s matches, fully autonomous" }
 results: []
 ---
-
-*Sample content: to be replaced with the real presentation of the robot.*
 
 **ARCL-01** is the robot we are designing for the 2027 Cup: the image above is its CAD model, and it hasn't been built yet. It follows our [2026 Cup robot](/en/robot/robot-2026/). It is built on a reusable mobile base, onto which we attach actuator modules specific to each year's rules.
 
@@ -30,4 +28,4 @@ The chassis is cut aluminium, with functional 3D-printed parts. On the electroni
 
 ## This season
 
-The rules change every year, so we have to design fast and test early. Our priority is a reliable robot that scores points in every match.
+The rules change every year, so we have to design fast and test early. In 2027, our priority is a reliable robot that scores points in every match, instead of a sophisticated robot that is unusable.

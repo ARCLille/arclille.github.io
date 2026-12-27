@@ -3,7 +3,7 @@ name: "ARCL-01"
 season: "2026-2027"
 competition: "Coupe de France de Robotique 2027"
 status: "En conception"
-summary: "Le robot que nous concevons pour la Coupe de France 2027. Pour l’instant, il existe en CAO."
+summary: "Le robot que nous concevons pour la Coupe de France 2027. Pour l’instant, il n'existe qu'en CAO."
 cover: ../../../assets/images/robot/arcl-01-cao.png
 coverAlt: "Modèle CAO du robot ARCL-01"
 current: true
@@ -13,14 +13,11 @@ specs:
   - { id: size, label: "Dimensions", value: "Périmètre ≤ 120 cm" }
   - { id: height, label: "Hauteur", value: "≤ 35 cm" }
   - { id: drive, label: "Propulsion", value: "Base holonome, 3 roues omnidirectionnelles" }
-  - { id: brain, label: "Cerveau", value: "Raspberry Pi sous ROS 2" }
-  - { id: actuators, label: "Actionneurs", value: "Ventouses" }
   - { id: sensors, label: "Capteurs", value: "LiDAR, codeurs, capteurs de contact" }
-  - { id: autonomy, label: "Autonomie", value: "100 s de match, 100 % autonome" }
+  - { id: brain, label: "Cerveau", value: "Raspberry Pi sous ROS 2" }
+  - { id: actuators, label: "Actionneurs", value: "Ventouses, ascenseur" }
 results: []
 ---
-
-*Contenu d’exemple : à remplacer par la vraie présentation du robot.*
 
 **ARCL-01** est le robot que nous concevons pour la Coupe 2027 : l’image ci-dessus est sa maquette CAO, il n’est pas encore fabriqué. Il succède au [robot de la Coupe 2026](/robot/robot-2026/). Il repose sur une base roulante réutilisable, sur laquelle on fixe des modules d’actionneurs propres à chaque règlement.
 
@@ -30,4 +27,4 @@ Le châssis est en aluminium découpé, avec des pièces fonctionnelles imprimé
 
 ## Cette saison
 
-Le règlement change chaque année, il faut donc concevoir vite et tester tôt. Notre priorité est un robot fiable, qui marque des points à chaque match.
+Le règlement change chaque année, il faut donc concevoir vite et tester tôt. Cette année, notre priorité est de concevoir un robot fiable, qui assure des points à chaque match, plutôt qu'un robot sophistiqué mais inutilisable.
