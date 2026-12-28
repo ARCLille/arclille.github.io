@@ -21,7 +21,7 @@ specs:
 results: []
 ---
 
-This is our robot from the 2026 French Robotics Cup. We finished assembling it on site, at the stand: parts of the acrylic case, the last circuit boards soldered, then tuning on the practice tables late into the evening.
+The robot from the 2026 French Robotics Cup. We finished assembling it on site, at the stand: parts of the acrylic case, the last circuit boards soldered, then tuning on the practice tables late into the evening.
 
 It passed homologation and played its matches on the tables of the main hall. The full story is in the article [Our French Robotics Cup 2026](/en/news/2026-05-coupe-de-france-2026/).
 

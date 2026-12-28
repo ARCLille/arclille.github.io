@@ -21,7 +21,7 @@ specs:
 results: []
 ---
 
-C’est notre robot de la Coupe de France 2026. On a fini de l’assembler sur place, au stand : pièces du caisson en plexiglas, soudure des dernières cartes, puis des réglages sur les tables d’essai jusque tard le soir.
+Le robot de la Coupe de France 2026. On a fini de l’assembler sur place, au stand : pièces du caisson en plexiglas, soudure des dernières cartes, puis des réglages sur les tables d’essai jusque tard le soir.
 
 Il a passé l’homologation et joué ses matchs sur les tables de la grande salle. Le récit complet est dans l’article [Notre Coupe de France de Robotique 2026](/actualites/2026-05-coupe-de-france-2026/).
 

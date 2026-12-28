@@ -14,8 +14,8 @@ export const site = {
     en: 'The Centrale Lille robotics team.',
   },
   description: {
-    fr: "L’ARCL est l’association de robotique de Centrale Lille. On prépare la Coupe de France de Robotique, où des robots autonomes s’affrontent en matchs de 100 secondes.",
-    en: 'ARCL is the robotics association of Centrale Lille. We are preparing for the French Robotics Cup, where autonomous robots play 100-second matches.',
+    fr: "L’ARCL est l’association de robotique de Centrale Lille. On y prépare la Coupe de France de Robotique, où des robots autonomes s’affrontent en matchs de 100 secondes.",
+    en: 'ARCL is the robotics association of Centrale Lille. Here, we are preparing for the French Robotics Cup, where autonomous robots play 100-second matches.',
   },
 
   email: 'pingouincentralebot@gmail.com',
