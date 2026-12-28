@@ -23,9 +23,9 @@ export const site = {
 
   // Réseaux sociaux : supprimer une ligne pour masquer l'icône
   socials: [
-    { label: 'Instagram', url: 'https://www.instagram.com/' },
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/' },
-    { label: 'YouTube', url: 'https://www.youtube.com/' },
+    { label: 'Instagram', url: 'https://www.instagram.com/arcl_centrale_lille/' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/company/arclille/posts/' },
+    { label: 'YouTube', url: 'https://www.youtube.com/@LequipeARCL' },
   ],
 
   // Plaquette sponsoring : déposer le PDF dans /public puis indiquer son nom.
