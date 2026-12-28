@@ -12,6 +12,7 @@
   name: Youri PON DROUET
   role: { fr: Président, en: President }
   pole: bureau
+  photo: ../../assets/images/team/youri-pon-drouet.jpg
   linkedin: https://www.linkedin.com/in/youri-pond
 - id: tresorier
   name: Virgil STEFAN
@@ -22,6 +23,7 @@
 
 - id: resp-meca
   name: Youri PON DROUET
+  photo: ../../assets/images/team/youri-pon-drouet.jpg
   role: { fr: Responsable mécanique, en: Head of mechanics }
   pole: meca
   linkedin: https://www.linkedin.com/in/youri-pond
