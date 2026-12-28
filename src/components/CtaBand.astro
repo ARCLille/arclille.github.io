@@ -1,7 +1,6 @@
 ---
 /** Bandeau d'appel à l'action (ex. devenir partenaire) */
 import { Image } from 'astro:assets';
-import Icon from './Icon.astro';
 import mascotte from '../assets/images/brand/mascotte.png';
 import { getLang, link, t, type RouteKey } from '../i18n';
 /** page / secondaryPage : clé de page (voir src/i18n/index.ts), ex. 'sponsors' */
@@ -17,7 +16,7 @@ const lang = getLang(Astro.url);
       <p>{text}</p>
     </div>
     <div class="btn-row">
-      <a class="btn btn--primary" href={link(page, lang)}>{label} <Icon name="arrow" /></a>
+      <a class="btn btn--primary" href={link(page, lang)}>{label}</a>
       {secondaryPage && <a class="btn btn--light" href={link(secondaryPage, lang)}>{secondaryLabel}</a>}
     </div>
   </div>

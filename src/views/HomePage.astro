@@ -7,7 +7,6 @@ import NewsCard from '../components/NewsCard.astro';
 import SponsorLogos from '../components/SponsorLogos.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Gallery from '../components/Gallery.astro';
-import Icon from '../components/Icon.astro';
 import { site } from '../config/site';
 import { getLang, link, slugOf, inLang, tr, t } from '../i18n';
 import atelier from '../assets/images/galerie/hackathon-2026/photo_groupe.jpg';
@@ -37,7 +36,7 @@ const cols = [1, 2, 3, 4, 5, 6];
             <h1>{h.title}</h1>
             <p>{tr(site.description, lang)}</p>
             <div class="btn-row">
-              <a class="btn btn--primary" href={link('sponsors', lang)}>{h.partner} <Icon name="arrow" /></a>
+              <a class="btn btn--primary" href={link('sponsors', lang)}>{h.partner}</a>
               {robot && <a class="btn btn--ghost" href={link('robot', lang, slugOf(robot.id))}>{h.seeRobot}</a>}
             </div>
           </div>
@@ -87,7 +86,7 @@ const cols = [1, 2, 3, 4, 5, 6];
             <div><dt>{tr(p.label, lang)}</dt><dd>{tr(p.description, lang)}</dd></div>
           ))}
         </dl>
-        <a class="btn btn--ghost" href={link('team', lang)}>{h.meetTeam} <Icon name="arrow" /></a>
+        <a class="btn btn--ghost" href={link('team', lang)}>{h.meetTeam}</a>
       </div>
       <figure class="photo photo--wide">
         <Image src={atelier} alt={h.workshopAlt} widths={[600, 1000]} sizes="(max-width: 900px) 100vw, 560px" />
@@ -118,7 +117,7 @@ const cols = [1, 2, 3, 4, 5, 6];
           <dl class="spec-list">
             {robot.data.specs.slice(0, 4).map((s) => (<div><dt>{s.label}</dt><dd>{s.value}</dd></div>))}
           </dl>
-          <a class="btn btn--secondary" href={link('robot', lang, slugOf(robot.id))}>{h.fullSheet} <Icon name="arrow" /></a>
+          <a class="btn btn--secondary" href={link('robot', lang, slugOf(robot.id))}>{h.fullSheet}</a>
         </div>
         <figure class="photo">
           <Image src={robot.data.cover} alt={robot.data.coverAlt} widths={[600, 1000]} sizes="(max-width: 900px) 100vw, 560px" />
@@ -132,7 +131,7 @@ const cols = [1, 2, 3, 4, 5, 6];
     <div class="container">
       <div class="section-row">
         <div class="section-head"><h2>{h.newsTitle}</h2></div>
-        <a class="btn btn--ghost" href={link('news', lang)}>{h.allNews} <Icon name="arrow" /></a>
+        <a class="btn btn--ghost" href={link('news', lang)}>{h.allNews}</a>
       </div>
       <div class="grid grid--3">{news.map((post) => <NewsCard post={post} />)}</div>
     </div>
@@ -143,7 +142,7 @@ const cols = [1, 2, 3, 4, 5, 6];
     <div class="container">
       <div class="section-row">
         <div class="section-head"><h2>{h.galleryTitle}</h2></div>
-        <a class="btn btn--ghost" href={link('gallery', lang)}>{h.seeGallery} <Icon name="arrow" /></a>
+        <a class="btn btn--ghost" href={link('gallery', lang)}>{h.seeGallery}</a>
       </div>
       <Gallery limit={6} filters={false} />
     </div>

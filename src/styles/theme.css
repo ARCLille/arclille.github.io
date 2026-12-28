@@ -217,6 +217,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 :root[data-theme='dark'] .blueprint-ground ::selection { background: var(--highlight); color: var(--bp-deep); }
 :root[data-theme='dark'] .blueprint-ground a:not(.btn) { color: var(--ink); text-decoration-color: var(--highlight); }
 :root[data-theme='dark'] .blueprint-ground a:not(.btn):hover { color: var(--highlight); }
+:root[data-theme='dark'] .cta { --sheet: transparent; --ink: var(--bp-line); }
 :root[data-theme='dark'] .blueprint-ground .btn--ghost:hover { border-color: var(--bp-line); background: rgb(243 246 250 / 0.08); }
 :root[data-theme='dark'] .blueprint-ground .btn--secondary { background: var(--bp-line); color: var(--bp); }
 :root[data-theme='dark'] .blueprint-ground .btn--secondary:hover { background: #ffffff; color: var(--bp); }
@@ -226,7 +227,6 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
   min-height: 48px;
   padding: 0.75rem 1.35rem;
-  border-radius: var(--radius-sm);
   border: 1.5px solid transparent;
   font-family: var(--font-display);
   font-stretch: 108%;
@@ -235,10 +235,14 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   cursor: pointer;
   transition: background 0.25s var(--ease-out), color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
 }
-.btn svg { width: 1em; height: 1em; transition: transform 0.35s var(--ease-out); }
-.btn:hover svg { transform: translateX(3px); }
-.btn--primary { background: var(--accent); color: #fff; }
-.btn--primary:hover { background: var(--accent-strong); color: #fff; }
+.btn svg { width: 1em; height: 1em; }
+/* Bouton principal : cadre à l'encre, comme le cartouche du plan ;
+   au survol, le rouge du logo le remplit en fondu. */
+.btn--primary {
+  border-color: var(--ink); color: var(--ink); background: var(--sheet);
+  transition: background 0.6s ease, color 0.6s ease, border-color 0.6s ease;
+}
+.btn--primary:hover, .btn--primary:focus-visible { border-color: var(--accent); background: var(--accent); color: #fff; }
 .btn--secondary { background: var(--inverse-bg); color: var(--inverse-fg); }
 .btn--secondary:hover { background: var(--inverse-bg-hover); color: var(--inverse-fg); }
 .btn--ghost { border-color: var(--line-strong); color: var(--ink); background: var(--sheet); }
